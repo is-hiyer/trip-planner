@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>London Family Trip Planner</title>
-  <meta name="description" content="Interactive London trip planner for two adults and one toddler traveling from IAD to LHR before October." />
+  <title>London, lit up — Harish, Kajal & Adithya</title>
+  <meta name="description" content="9 days in London + the Cotswolds for two adults and a toddler: icons, cafes, one big date night, and a storybook countryside break." />
   <link href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&f[]=boska@400,500,700&display=swap" rel="stylesheet">
   <style>
     :root, [data-theme="light"] {
@@ -15,567 +15,705 @@
       --text-xl: clamp(1.5rem, 1.2rem + 1.25vw, 2rem);
       --text-2xl: clamp(2rem, 1.2rem + 2.5vw, 3rem);
       --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem; --space-5: 1.25rem; --space-6: 1.5rem; --space-8: 2rem; --space-10: 2.5rem; --space-12: 3rem;
-      --color-bg:#f5f2ec; --color-surface:#fbf8f2; --color-surface-2:#f0ebe3; --color-border:#d9d1c6; --color-text:#241f18; --color-text-muted:#6b6458; --color-primary:#165f63; --color-primary-soft:#d8e5e1; --color-text-inverse:#fffdf8;
+      --color-bg:#f5f2ec; --color-surface:#fbf8f2; --color-surface-2:#f0ebe3; --color-border:#d9d1c6; --color-text:#241f18; --color-text-muted:#6b6458; --color-primary:#165f63; --color-primary-soft:#d8e5e1; --color-text-inverse:#fffdf8; --color-accent:#c2410c; --color-accent-soft:#fde7dc;
       --radius-md:0.75rem; --radius-lg:1rem; --radius-xl:1.25rem; --radius-full:9999px;
       --shadow-sm:0 8px 24px rgba(36,31,24,.05); --shadow-md:0 24px 60px rgba(36,31,24,.09);
       --font-display:'Boska', Georgia, serif; --font-body:'Satoshi', Inter, sans-serif;
     }
-    [data-theme="dark"] { --color-bg:#161513; --color-surface:#1d1c19; --color-surface-2:#272522; --color-border:#3c3933; --color-text:#ece5d9; --color-text-muted:#b7afa4; --color-primary:#68a7ae; --color-primary-soft:#24383a; --color-text-inverse:#111; }
+    [data-theme="dark"] { --color-bg:#161513; --color-surface:#1d1c19; --color-surface-2:#272522; --color-border:#3c3933; --color-text:#ece5d9; --color-text-muted:#b7afa4; --color-primary:#68a7ae; --color-primary-soft:#24383a; --color-text-inverse:#111; --color-accent:#f97316; --color-accent-soft:#3a1f12; }
     *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
     html{scroll-behavior:smooth}
-    body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);font-size:var(--text-base);line-height:1.6;min-height:100vh}
+    body{font-family:var(--font-body);background:var(--color-bg);color:var(--color-text);font-size:var(--text-base);line-height:1.65;min-height:100vh}
     img,svg{display:block;max-width:100%;height:auto} a{text-decoration:none;color:inherit} button,input{font:inherit;color:inherit}
     .skip-link{position:absolute;left:1rem;top:-3rem;background:var(--color-primary);color:var(--color-text-inverse);padding:.75rem 1rem;border-radius:999px;z-index:500}.skip-link:focus{top:1rem}
     .app-shell{display:block}
     .sidebar{position:fixed;inset:0 auto 0 0;width:min(330px,88vw);background:var(--color-surface);border-right:1px solid rgba(80,60,40,.08);padding:var(--space-5);transform:translateX(-102%);transition:transform .22s ease;z-index:120;overflow:auto;box-shadow:var(--shadow-md)}
     .sidebar.open{transform:translateX(0)}
     .sidebar-backdrop{position:fixed;inset:0;background:rgba(14,10,6,.3);display:none;z-index:110}.sidebar-backdrop.open{display:block}
-    .sidebar-toggle,.theme-toggle,.summary-toggle,.lightbox-close{min-height:44px;min-width:44px;border:1px solid var(--color-border);background:var(--color-surface);border-radius:999px}
+    .sidebar-toggle,.theme-toggle,.summary-toggle,.lightbox-close{min-height:44px;min-width:44px;border:1px solid var(--color-border);background:var(--color-surface);border-radius:999px;cursor:pointer}
     .sidebar-header{display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-5)}
     .brand{display:flex;align-items:center;gap:var(--space-3);margin-bottom:var(--space-5)}
     .brand-mark{width:48px;height:48px;border-radius:16px;background:var(--color-primary);color:var(--color-text-inverse);display:grid;place-items:center}
     .brand h1{font-family:var(--font-display);font-size:var(--text-xl);line-height:1}.brand p{font-size:var(--text-sm);color:var(--color-text-muted);max-width:24ch}
     .sidebar-nav{display:grid;gap:var(--space-2);margin-bottom:var(--space-5)}
-    .nav-link{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.05rem;border-radius:1rem;background:var(--color-surface-2);border:1px solid transparent}.nav-link.active{border-color:var(--color-border);background:var(--color-surface)}
+    .nav-link{display:flex;justify-content:space-between;align-items:center;padding:.9rem 1.05rem;border-radius:1rem;background:var(--color-surface-2);border:1px solid transparent;font-weight:600}.nav-link.active{border-color:var(--color-border);background:var(--color-surface);color:var(--color-primary)}
     .small-card{padding:var(--space-4);background:linear-gradient(180deg,var(--color-surface-2),transparent);border:1px solid rgba(80,60,40,.08);border-radius:1.2rem;display:grid;gap:var(--space-3);margin-bottom:var(--space-4)}
     .pill,.date-badge{display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:999px;background:var(--color-primary-soft);color:var(--color-primary);font-size:var(--text-xs);font-weight:700}
-    main{padding:calc(var(--space-6) + 54px) var(--space-4) var(--space-8);display:grid;gap:var(--space-6);max-width:1280px;margin:0 auto}
+    .pill.accent{background:var(--color-accent-soft);color:var(--color-accent)}
+    main{padding:calc(var(--space-6) + 54px) var(--space-4) var(--space-8);display:grid;gap:var(--space-6);max-width:1200px;margin:0 auto}
     .mobile-bar{position:fixed;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:var(--space-3);padding:.9rem 1rem;background:rgba(245,242,236,.92);backdrop-filter:blur(14px);border-bottom:1px solid var(--color-border);z-index:100}
     [data-theme="dark"] .mobile-bar{background:rgba(22,21,19,.92)}
     .mobile-title{font-weight:700}
-    .panel,.hero-card,.day-card,.food-card,.stay-card,.option-card,.check-card,.price-card,.notice,.topbar{background:var(--color-surface);border:1px solid rgba(80,60,40,.08);border-radius:1.5rem;box-shadow:var(--shadow-sm)}
+    .panel,.hero-card,.day-card,.food-card,.stay-card,.option-card,.check-card,.price-card,.notice,.topbar,.book-card{background:var(--color-surface);border:1px solid rgba(80,60,40,.08);border-radius:1.5rem;box-shadow:var(--shadow-sm)}
     .topbar,.hero-card,.panel{padding:clamp(1.2rem, 2vw, 2rem)}
     .hero{display:grid;grid-template-columns:1fr;gap:var(--space-5)}
-    h2{font-family:var(--font-display);font-size:clamp(2.6rem, 10vw, 5.8rem);line-height:.92;letter-spacing:-.03em;max-width:9ch;margin:var(--space-3) 0 var(--space-4)}
-    h3{font-size:clamp(1.2rem, 2vw, 1.6rem);line-height:1.18}
+    h2{font-family:var(--font-display);font-size:clamp(2.4rem, 8vw, 4.6rem);line-height:.95;letter-spacing:-.025em;margin:var(--space-3) 0 var(--space-4)}
+    h3{font-size:clamp(1.2rem, 2vw, 1.5rem);line-height:1.2;font-family:var(--font-display);letter-spacing:-.01em}
+    h4{font-size:var(--text-base);font-weight:700;margin-bottom:.4rem}
     .eyebrow{font-size:var(--text-xs);letter-spacing:.16em;text-transform:uppercase;color:var(--color-primary);font-weight:700}
     .lede,.section-copy,.meta{color:var(--color-text-muted)}
-    .lede{font-size:clamp(1.05rem, 1rem + .3vw, 1.2rem);max-width:58ch}
+    .lede{font-size:clamp(1.05rem, 1rem + .3vw, 1.2rem);max-width:62ch}
     .actions,.summary-actions,.hotel-links,.tag-row{display:flex;flex-wrap:wrap;gap:.75rem}
-    .btn{min-height:44px;padding:.85rem 1.05rem;border-radius:999px;border:1px solid transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer}
+    .btn{min-height:44px;padding:.85rem 1.05rem;border-radius:999px;border:1px solid transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;cursor:pointer;font-size:var(--text-sm)}
     .btn-primary{background:var(--color-primary);color:var(--color-text-inverse)} .btn-secondary{background:transparent;border-color:var(--color-border)}
-    .hero-stats,.food-grid,.stay-grid,.swap-grid,.check-grid,.price-grid,.timeline{display:grid;gap:1.1rem}
+    .hero-stats,.food-grid,.stay-grid,.swap-grid,.check-grid,.price-grid,.timeline,.book-grid{display:grid;gap:1.1rem}
     .hero-stats,.price-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .stat{padding:var(--space-4);background:linear-gradient(180deg,var(--color-surface-2),transparent);border-radius:1.15rem;border:1px solid rgba(80,60,40,.06)} .stat strong,.price-card strong{display:block;font-size:var(--text-lg);margin-top:.3rem}
-    .section-head{display:grid;gap:var(--space-2);margin-bottom:var(--space-4)}
+    .stat{padding:var(--space-4);background:linear-gradient(180deg,var(--color-surface-2),transparent);border-radius:1.15rem;border:1px solid rgba(80,60,40,.06)} .stat strong,.price-card strong{display:block;font-size:var(--text-lg);margin-top:.3rem;font-family:var(--font-display)}
+    .section-head{display:grid;gap:var(--space-2);margin-bottom:var(--space-5)}
     .card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:var(--space-3);margin-bottom:var(--space-3)}
-    .toggle{appearance:none;width:52px;height:30px;border-radius:999px;background:#d9d7d0;position:relative;cursor:pointer}.toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:white;transition:.18s ease}.toggle:checked{background:var(--color-primary)}.toggle:checked::after{transform:translateX(22px)}
+    .toggle{appearance:none;width:52px;height:30px;border-radius:999px;background:#d9d7d0;position:relative;cursor:pointer;flex-shrink:0}.toggle::after{content:'';position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:white;transition:.18s ease}.toggle:checked{background:var(--color-primary)}.toggle:checked::after{transform:translateX(22px)}
+    .select-wrap{display:flex;align-items:center;gap:.5rem;font-size:var(--text-xs);color:var(--color-text-muted);font-weight:600;text-transform:uppercase;letter-spacing:.08em}
     .day-layout,.option-layout,.stay-layout{display:grid;grid-template-columns:1fr;gap:var(--space-4)}
     .thumb{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:1.1rem;background:var(--color-surface-2);cursor:pointer}
     .gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--space-3);margin-top:var(--space-4)} .gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:1rem;cursor:pointer;background:var(--color-surface-2)}
     .gallery.two{grid-template-columns:repeat(2,minmax(0,1fr))}
-    ul.clean{list-style:none;display:grid;gap:.7rem;margin-top:var(--space-3)} ul.clean li{padding-left:1rem;position:relative;color:var(--color-text-muted)} ul.clean li::before{content:'•';position:absolute;left:0;color:var(--color-primary)}
-    .tag{padding:.35rem .7rem;border-radius:999px;background:var(--color-surface-2);font-size:var(--text-xs)}
-    .hotel-links{display:grid;gap:.45rem;margin-top:var(--space-3)} .hotel-links a{color:var(--color-primary);text-decoration:underline}
+    ul.clean{list-style:none;display:grid;gap:.65rem;margin-top:var(--space-3)} ul.clean li{padding-left:1.1rem;position:relative;color:var(--color-text)} ul.clean li::before{content:'';position:absolute;left:0;top:.55em;width:.45rem;height:.45rem;border-radius:50%;background:var(--color-primary)}
+    ul.clean.muted li{color:var(--color-text-muted)}
+    .tag{padding:.35rem .7rem;border-radius:999px;background:var(--color-surface-2);font-size:var(--text-xs);font-weight:500}
+    .tag.hot{background:var(--color-accent-soft);color:var(--color-accent);font-weight:700}
+    .hotel-links{display:grid;gap:.45rem;margin-top:var(--space-3)} .hotel-links a{color:var(--color-primary);text-decoration:underline;font-size:var(--text-sm)}
     .summary{position:sticky;bottom:1rem;display:grid;gap:var(--space-3);padding:var(--space-4);z-index:30;background:rgba(251,248,242,.92);backdrop-filter:blur(14px)}.summary.is-collapsed .summary-list,.summary.is-collapsed .eyebrow{display:none}.summary-collapsed-line{display:none;color:var(--color-text-muted);font-size:var(--text-sm)}.summary.is-collapsed .summary-collapsed-line{display:block}
-    .summary-topline{display:grid;gap:.25rem}.summary strong{font-size:1.35rem}
-    .check-item{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid var(--color-border)} .check-item:first-child{border-top:0}
+    .summary-topline{display:grid;gap:.25rem}.summary strong{font-size:1.35rem;font-family:var(--font-display)}
+    .check-item{display:flex;gap:.75rem;align-items:flex-start;padding:.75rem 0;border-top:1px solid var(--color-border)} .check-item:first-child{border-top:0} .check-item input{margin-top:.3rem;width:18px;height:18px;flex-shrink:0;accent-color:var(--color-primary)}
     .print-sheet{display:none}
-    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;align-items:center;justify-content:center;padding:1rem;z-index:200}.lightbox.open{display:flex}.lightbox-inner{position:relative;max-width:min(1000px,96vw);display:grid;gap:.75rem}.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:var(--radius-lg);background:white}.lightbox-close{position:absolute;right:.5rem;top:.5rem}
+    .lightbox{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:1rem;z-index:200}.lightbox.open{display:flex}.lightbox-inner{position:relative;max-width:min(1000px,96vw);display:grid;gap:.75rem}.lightbox img{max-width:100%;max-height:78vh;object-fit:contain;border-radius:var(--radius-lg);background:white}.lightbox-close{position:absolute;right:.5rem;top:.5rem;background:white;color:black}
     dialog{width:min(920px,94vw);border:none;border-radius:var(--radius-xl);padding:0;background:var(--color-surface);color:var(--color-text)} .dialog-inner{padding:var(--space-5);display:grid;gap:var(--space-4)} .print-preview{display:grid;gap:var(--space-3);max-height:70vh;overflow:auto}
     .print-block{padding:var(--space-4);background:var(--color-surface-2);border-radius:1rem}
+    .moment{padding:.85rem 1.1rem;border-radius:.9rem;background:var(--color-accent-soft);color:var(--color-accent);font-weight:700;font-size:var(--text-sm);margin:var(--space-3) 0;display:flex;align-items:center;gap:.6rem}
+    .moment::before{content:'✦';font-size:1.1em}
+    [data-theme="dark"] .moment{background:var(--color-accent-soft);color:#fdba74}
+    .timeslot{display:inline-block;font-weight:700;color:var(--color-primary);min-width:4.2rem;margin-right:.4rem}
+    .timeline-row{display:grid;grid-template-columns:auto 1fr;gap:.5rem;padding:.55rem 0;border-bottom:1px dashed var(--color-border);font-size:var(--text-sm)}.timeline-row:last-child{border-bottom:0}
+    .pricing-note{margin-top:var(--space-5);padding:var(--space-4);background:var(--color-primary-soft);border-radius:1rem}
+    [data-theme="dark"] .pricing-note{background:var(--color-primary-soft)}
     @media (min-width: 900px){
       .mobile-bar{display:none}
       .app-shell{display:grid;grid-template-columns:300px 1fr;align-items:start}
       .sidebar-backdrop{display:none !important}
       .sidebar{position:sticky;transform:none;inset:auto;height:100vh;width:auto;box-shadow:none}
       main{padding:var(--space-6);max-width:none}
-      .hero{grid-template-columns:1.15fr .85fr}
-      .day-layout,.option-layout,.stay-layout{grid-template-columns:240px 1fr}
-      .food-grid,.stay-grid,.swap-grid,.check-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+      .hero{grid-template-columns:1.2fr .8fr}
+      .day-layout,.option-layout,.stay-layout{grid-template-columns:280px 1fr}
+      .food-grid,.stay-grid,.swap-grid,.check-grid,.book-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
       .check-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
       .price-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
       .summary{grid-template-columns:minmax(0,1fr) auto;align-items:center}
       .summary-topline{display:flex;align-items:center;justify-content:space-between;gap:var(--space-4)}
     }
-    @media print{.mobile-bar,.sidebar,.sidebar-backdrop,.summary,dialog,.lightbox{display:none !important} main{padding:0} .print-sheet{display:block} .panel,.hero-card,.day-card,.food-card,.stay-card,.option-card,.check-card,.price-card,.notice{box-shadow:none;border:1px solid #bbb;margin-bottom:14px} }
-</style>
+    @media print{.mobile-bar,.sidebar,.sidebar-backdrop,.summary,dialog,.lightbox{display:none !important} main{padding:0} .print-sheet{display:block} .panel,.hero-card,.day-card,.food-card,.stay-card,.option-card,.check-card,.price-card,.notice,.book-card{box-shadow:none;border:1px solid #bbb;margin-bottom:14px} }
+  </style>
 </head>
 <body>
   <a href="#content" class="skip-link">Skip to content</a>
-  <div class="sidebar-backdrop" id="sidebarBackdrop"></div><div class="mobile-bar"><button class="sidebar-toggle" id="toggleNav" aria-label="Open navigation">☰</button><div class="mobile-title">Harish, Kajal & Adithya</div><button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode"></button></div><div class="app-shell">
+  <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+  <div class="mobile-bar"><button class="sidebar-toggle" id="toggleNav" aria-label="Open navigation">☰</button><div class="mobile-title">Harish, Kajal & Adithya</div><button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode"></button></div>
+  <div class="app-shell">
     <aside class="sidebar">
-      <div class="sidebar-header"><div class="pill">Trip menu</div><button class="sidebar-toggle" id="closeNav">Close</button></div><div class="brand">
+      <div class="sidebar-header"><div class="pill">Trip menu</div><button class="sidebar-toggle" id="closeNav" style="font-size:14px;padding:0 14px;">Close</button></div>
+      <div class="brand">
         <div class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3" aria-label="London family trip planner logo">
+          <svg viewBox="0 0 64 64" width="26" height="26" fill="none" stroke="currentColor" stroke-width="3">
             <path d="M11 47h42M18 47V24l14-10 14 10v23M25 47V31h14v16"/>
             <path d="M32 10v8"/>
           </svg>
         </div>
         <div>
-          <h1>London family trip</h1>
-          <p>Interactive planning hub for Harish, Kajal, and Adithya, built around comfort, charm, and a little spark.</p>
+          <h1>London, lit up</h1>
+          <p>A first big trip for Harish, Kajal & Adithya.</p>
         </div>
       </div>
       <nav class="sidebar-nav" aria-label="Section navigation">
-        <a class="nav-link active" href="#overview">Overview <span>01</span></a>
-        <a class="nav-link" href="#itinerary">Itinerary <span>02</span></a>
-        <a class="nav-link" href="#stays">Stays <span>03</span></a>
-        <a class="nav-link" href="#food">Food <span>04</span></a>
-        <a class="nav-link" href="#extras">More to consider <span>05</span></a>
-        <a class="nav-link" href="#activities"><span>Activities</span> <span>06</span></a><a class="nav-link" href="#pricing"><span>Pricing</span> <span>07</span></a><a class="nav-link" href="#checklists"><span>Checklists</span> <span>08</span></a>
+        <a class="nav-link active" href="#overview">The trip <span>01</span></a>
+        <a class="nav-link" href="#book-first">Book first <span>02</span></a>
+        <a class="nav-link" href="#itinerary">Day by day <span>03</span></a>
+        <a class="nav-link" href="#stays">Stays <span>04</span></a>
+        <a class="nav-link" href="#food">Food & nights <span>05</span></a>
+        <a class="nav-link" href="#extras">Swap-ins <span>06</span></a>
+        <a class="nav-link" href="#pricing">Pricing <span>07</span></a>
+        <a class="nav-link" href="#checklists">Checklists <span>08</span></a>
       </nav>
       <div class="small-card">
-        <span class="pill">September looks strongest</span>
-        <ul class="clean">
-          <li>Good weather, lighter crowds, and often gentler pricing than July or August.</li>
-          <li>Indian passport holders need a Standard Visitor visa, and the earliest application point is 3 months before travel.</li>
-          <li>US-passport toddler can visit the UK without this visa process for a short tourist stay.</li>
-        </ul>
+        <span class="pill accent">Read me first</span>
+        <p style="font-size:var(--text-sm);color:var(--color-text-muted);">This is a first-trip plan, paced for a toddler but built for two adults who like cities, cafes, and nightlife. Each day has <strong style="color:var(--color-accent);">one big moment</strong> — and one grown-up reward.</p>
       </div>
       <div class="small-card">
-        <strong>Planning note</strong>
-        <p class="meta" style="margin-top:8px;">This site keeps decisions flexible. Toggle items on, then generate a clean print view for travel planning and packing.</p>
+        <strong>How to use this page</strong>
+        <p class="meta" style="font-size:var(--text-sm);">Toggle days, stays, and meals on or off. Then hit <em>Print checklist</em> at the bottom to get a clean version for travel.</p>
       </div>
     </aside>
 
     <main id="content">
       <section class="topbar">
-        <div>
-          <div class="pill">IAD → LHR | 7 to 10 days | before October</div>
-          <p class="meta" style="margin-top:8px;">Crafted for Harish, Kajal, and Adithya, with architecture, walks, markets, Indian food, and toddler breathing room.</p>
-        </div>
-        <div style="display:flex;align-items:center;gap:12px;">
-          <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-          </button>
-          <button class="btn btn-secondary" id="openPrint">Preview printout</button>
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1rem;">
+          <div>
+            <div class="pill">IAD → LHR · 9 days · Sept 2026</div>
+            <p class="meta" style="margin-top:8px;max-width:60ch;">Harish, Kajal, and 18-month-old Adithya. First proper family trip. Built around big London moments, a Cotswolds breather, and one real grown-up night out.</p>
+          </div>
+          <div style="display:flex;align-items:center;gap:12px;">
+            <button class="theme-toggle" data-theme-toggle aria-label="Switch to dark mode">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+            </button>
+            <button class="btn btn-secondary" id="openPrint">Preview printout</button>
+          </div>
         </div>
       </section>
 
       <section id="overview" class="hero">
         <article class="hero-card">
-          <div class="eyebrow">London family edition</div>
-          <h2>London, paced for Adithya and still genuinely exciting for Harish and Kajal.</h2>
-          <p class="lede">The strongest version of this trip is a London-first stay with one countryside break, presented like a calm editorial plan rather than a cluttered booking dashboard. It keeps transfers limited, gives you iconic landmarks and good walks, and leaves enough air in the schedule so the trip feels like a holiday rather than a relay race.</p>
-          <ul class="clean">
-            <li>Best timing: early to mid September for weather, daylight, and lower stress than peak summer.</li>
-            <li>Best shape: 8 or 9 nights total, with 6 or 7 in London and 2 in the countryside.</li>
-            <li>Comfort level: mid-range, with room for one or two nicer meals and better transit choices because of the baby.</li>
-          </ul>
-          <div class="actions">
-            <a href="#itinerary" class="btn btn-primary">See itinerary</a>
-            <a href="#checklists" class="btn btn-secondary">Open checklists</a>
-          </div>
-          <div class="hero-stats">
-            <div class="stat"><span class="meta">Timing</span><strong>September</strong><span class="tiny">Best blend of weather and value</span></div>
-            <div class="stat"><span class="meta">Trip style</span><strong>8-9 nights</strong><span class="tiny">Enough time without dragging</span></div>
-            <div class="stat"><span class="meta">Daily feel</span><strong>2 anchors</strong><span class="tiny">One major sight plus one lighter activity</span></div>
+          <div class="eyebrow">The trip in one paragraph</div>
+          <h2>London icons in the day. A real grown-up night. A storybook detour in the middle.</h2>
+          <p class="lede">Seven days in London anchored around three "wow" moments — a sunset over the city from Sky Garden, one parents-only dinner in the West End, and a boat ride to Greenwich. Two nights in the Cotswolds with a working farm park for Adithya and a fairy-tale village for your camera roll. A buffer day so the last morning isn't chaos. Built for two adults who genuinely like cities, with the toddler in mind everywhere except one carefully planned evening.</p>
+          <div class="actions" style="margin-top:var(--space-4);">
+            <a class="btn btn-primary" href="#book-first">Start with bookings</a>
+            <a class="btn btn-secondary" href="#itinerary">See the days</a>
           </div>
         </article>
-        <div class="hero-side">
-          <img class="cover-img" src="https://images.unsplash.com/photo-1513635269975-59663e0ac1ad?auto=format&fit=crop&w=1200&q=80" alt="London skyline with the River Thames and Westminster area" width="1200" height="900" loading="lazy">
-          <div class="panel" style="padding:var(--space-5)">
-            <h3 style="margin-bottom:10px;">Travel issues snapshot</h3>
-            <p class="section-copy">The Iran-related advisories you asked about have focused on the Middle East, not travel to London itself. The recent hantavirus concern was tied to a cruise-ship cluster, and UK authorities said wider public risk in the UK remains very low.</p>
-            <div class="tag-row">
-              <span class="tag">London travel unaffected</span>
-              <span class="tag">Cruise cluster, not city spread</span>
-              <span class="tag">Monitor airline updates anyway</span>
-            </div>
+        <article class="hero-card">
+          <div class="eyebrow">The shape of it</div>
+          <div class="hero-stats">
+            <div class="stat"><span class="meta">Days 1–4</span><strong>London base</strong><span class="meta" style="font-size:var(--text-sm);">South Kensington or Marylebone</span></div>
+            <div class="stat"><span class="meta">Days 5–6</span><strong>Cotswolds</strong><span class="meta" style="font-size:var(--text-sm);">Stow-on-the-Wold area</span></div>
+            <div class="stat"><span class="meta">Days 7–8</span><strong>Back to London</strong><span class="meta" style="font-size:var(--text-sm);">Afternoon tea + Camden</span></div>
+            <div class="stat"><span class="meta">Day 9</span><strong>Buffer + fly</strong><span class="meta" style="font-size:var(--text-sm);">Don't waste the morning</span></div>
           </div>
-        </div>
+          <div class="tag-row" style="margin-top:var(--space-4);">
+            <span class="tag hot">Best in early Sept</span>
+            <span class="tag">Mid-range comfort</span>
+            <span class="tag">Toddler paced</span>
+          </div>
+        </article>
       </section>
 
-      <section id="itinerary" class="panel" style="padding:var(--space-6)">
+      <section id="book-first" class="panel">
         <div class="section-head">
-          <div>
-            <div class="eyebrow">Core itinerary</div>
-            <h3>9-day version to start from</h3>
-          </div>
-          <p class="section-copy">Each card can be toggled on or off. Keep the backbone, then swap pieces from the extras section below.</p>
+          <div class="eyebrow">Step 1 — do these first</div>
+          <h3 style="font-size:var(--text-xl);">The six things to book before anything else</h3>
+          <p class="section-copy">A few of these are free but sell out. Others get dramatically cheaper if you book early. Tackle this list before you fine-tune the rest.</p>
+        </div>
+        <div class="book-grid">
+          <article class="book-card" style="padding:var(--space-5);">
+            <div class="pill accent">Free · books out</div>
+            <h4 style="margin-top:.8rem;">Sky Garden — sunset slot</h4>
+            <p class="meta" style="font-size:var(--text-sm);">Free 360° view from the top of the "Walkie-Talkie." Books open exactly 3 weeks before your date — set a calendar reminder.</p>
+            <div class="hotel-links"><a href="https://skygarden.london/" target="_blank" rel="noopener noreferrer">skygarden.london</a></div>
+          </article>
+          <article class="book-card" style="padding:var(--space-5);">
+            <div class="pill">£35-ish per adult</div>
+            <h4 style="margin-top:.8rem;">Tower of London — first slot</h4>
+            <p class="meta" style="font-size:var(--text-sm);">Book the 9am opening slot 4+ weeks ahead. Skip Crown Jewels queues by going straight there first.</p>
+            <div class="hotel-links"><a href="https://www.hrp.org.uk/tower-of-london/" target="_blank" rel="noopener noreferrer">hrp.org.uk</a></div>
+          </article>
+          <article class="book-card" style="padding:var(--space-5);">
+            <div class="pill accent">~£100 evening</div>
+            <h4 style="margin-top:.8rem;">Babysitter for Day 3</h4>
+            <p class="meta" style="font-size:var(--text-sm);">Best route: ask your hotel concierge 2-3 weeks ahead. Backup: Koru Kids or Sitters.co.uk — both have vetted London sitters from £15-20/hr.</p>
+            <div class="hotel-links"><a href="https://www.korukids.co.uk/" target="_blank" rel="noopener noreferrer">korukids.co.uk</a></div>
+          </article>
+          <article class="book-card" style="padding:var(--space-5);">
+            <div class="pill">£50-120 pp</div>
+            <h4 style="margin-top:.8rem;">Two restaurant reservations</h4>
+            <p class="meta" style="font-size:var(--text-sm);">Dishoom Covent Garden (date night, 4 weeks ahead) and Gymkhana or Hoppers (big farewell dinner, 4-6 weeks ahead).</p>
+            <div class="hotel-links"><a href="https://www.dishoom.com/" target="_blank" rel="noopener noreferrer">dishoom.com</a><a href="https://www.gymkhanalondon.com/" target="_blank" rel="noopener noreferrer">gymkhanalondon.com</a></div>
+          </article>
+          <article class="book-card" style="padding:var(--space-5);">
+            <div class="pill">£35-80 pp</div>
+            <h4 style="margin-top:.8rem;">Afternoon tea slot</h4>
+            <p class="meta" style="font-size:var(--text-sm);">Sketch (the famous pink room) is the photo memory. Brown's Hotel is warmer with kids. Both book 4 weeks ahead.</p>
+            <div class="hotel-links"><a href="https://sketch.london/" target="_blank" rel="noopener noreferrer">sketch.london</a><a href="https://www.roccofortehotels.com/hotels-and-resorts/browns-hotel/" target="_blank" rel="noopener noreferrer">brownshotel.com</a></div>
+          </article>
+          <article class="book-card" style="padding:var(--space-5);">
+            <div class="pill">~£30-60 rt</div>
+            <h4 style="margin-top:.8rem;">Cotswolds train tickets</h4>
+            <p class="meta" style="font-size:var(--text-sm);">Paddington → Moreton-in-Marsh. Book 6-8 weeks out on Trainline or GWR direct for cheapest "advance" fares.</p>
+            <div class="hotel-links"><a href="https://www.gwr.com/" target="_blank" rel="noopener noreferrer">gwr.com</a></div>
+          </article>
+        </div>
+        <div class="moment" style="margin-top:var(--space-5);">Also: Apply for the UK Standard Visitor visa (Indian passport) at least 8 weeks out. Adithya's US passport doesn't need one.</div>
+      </section>
+
+      <section id="itinerary" class="panel">
+        <div class="section-head">
+          <div class="eyebrow">Step 2 — the days</div>
+          <h3 style="font-size:var(--text-xl);">9 days, one big moment each</h3>
+          <p class="section-copy">Each day has a theme, a key timing window, and one signature memory. Toggle off anything you want to skip — selections feed into the print sheet at the bottom.</p>
         </div>
         <div class="timeline">
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 1: Arrival, Westminster walk, St James's Park" data-pack="Jet-lag friendly first day, keep snacks, stroller, light layers">
-            <div class="card-top">
-              <div>
-                <div class="pill">Day 1</div>
-                <h3 style="margin-top:10px;">Arrival and a soft landing in Westminster</h3>
-                <p class="meta">Gentle pacing. Outdoor time first.</p>
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 1: Arrival, Westminster glow, St James's Park" data-pack="Carrier, snacks, charged phone, hotel address printed">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 1 · Sunday</div>
+                  <h3 style="margin-top:10px;">Soft landing & the Westminster glow</h3>
+                  <p class="meta">A first sight of London at golden hour. Nothing more.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
               </div>
-              <label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label>
-            </div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=900&q=80" alt="Westminster Bridge and Big Ben in London" width="900" height="675" loading="lazy">
-              <div>
-                <p>After arrival, resist the urge to force a packed day. A simple Thames-side walk, a pass by Big Ben, and time in St James's Park gives you that first London hit without overloading a tired toddler.</p>
-                <ul class="clean">
-                  <li>See Big Ben and the Houses of Parliament from outside.</li>
-                  <li>Let the toddler run around in St James's Park and watch ducks and pelicans.</li>
-                  <li>Early dinner nearby, then back to the hotel for a reset.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Iconic sight</span><span class="tag">Toddler friendly</span><span class="tag">Outdoor recovery day</span></div>
-                <div class="gallery">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f9b4d1de92c3c06ff30f00909a9f99a427378a63.jpg" alt="Big Ben and Westminster streetscape" width="873" height="1430" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/997c0f3fd7abab3630806f0bebed40b0a73b1e1d.jpg" alt="St James's Park lake and Buckingham Palace view" width="1200" height="720" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/87afab64963f0b4412d06a06f6b0c1310d2f9246.jpg" alt="St James's Park in autumn" width="1250" height="833" loading="lazy">
+              <div class="day-layout">
+                <img class="thumb" src="https://images.unsplash.com/photo-1529655683826-aba9b3e77383?auto=format&fit=crop&w=900&q=80" alt="Westminster Bridge and Big Ben at golden hour" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: catching the pelicans at St James's Park (fed daily 2:30pm)</div>
+                  <p>Land mid-morning, drop bags, let Adithya nap. The afternoon is your gentle introduction — Westminster Bridge with Big Ben glowing, then 30 minutes letting the toddler chase ducks while you sit. End with an early proper pub dinner so jet-lag wins by 8pm.</p>
+                  <div class="timeline-row"><span class="timeslot">3pm</span><span>Westminster Bridge walk · Big Ben & Parliament from outside</span></div>
+                  <div class="timeline-row"><span class="timeslot">4pm</span><span>St James's Park · pelicans, ducks, Buckingham Palace gates</span></div>
+                  <div class="timeline-row"><span class="timeslot">6pm</span><span>Pub dinner at The Buckingham Arms or The Albert</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag">Iconic</span><span class="tag">Stroller easy</span><span class="tag">Early night</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 2: Natural History Museum and South Kensington" data-pack="Baby snacks, small toy, carrier or stroller, change of clothes">
-            <div class="card-top"><div><div class="pill">Day 2</div><h3 style="margin-top:10px;">Dinosaurs, beautiful halls, and South Kensington</h3><p class="meta">Free museum anchor.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/931a9ca642a5b4178695e959b1eed87e0a7d0266.jpg" alt="Natural History Museum building in London" width="900" height="675" loading="lazy">
-              <div>
-                <p>The Natural History Museum works beautifully for your style because it combines architecture, a famous London institution, and a very child-friendly atmosphere. South Kensington also has elegant streets, cafes, and a calm rhythm that suits families.</p>
-                <ul class="clean">
-                  <li>Morning at the Natural History Museum.</li>
-                  <li>Cafe stop in South Kensington.</li>
-                  <li>Slow afternoon in Kensington Gardens or the Diana Memorial Playground.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Architecture</span><span class="tag">Museum</span><span class="tag">Playground break</span></div>
-                <div class="gallery">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/931a9ca642a5b4178695e959b1eed87e0a7d0266.jpg" alt="Natural History Museum exterior" width="1280" height="864" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/3195cf39333e5159e12b1fb5e51d4bd5011ecebe.jpg" alt="Diana Memorial Playground pirate ship" width="1200" height="1200" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/763436a2b24c456115fd24f1dac1fc548f346c80.jpg" alt="Diana Memorial Playground sand play area" width="650" height="488" loading="lazy">
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 2: Tower of London, Borough Market, Sky Garden sunset" data-pack="Pre-booked tickets, water, wipes, warm layer for Sky Garden">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 2 · Monday</div>
+                  <h3 style="margin-top:10px;">Castles, bridges, and London from above</h3>
+                  <p class="meta">The photo-album day. Two icons and one of the best free views in the world.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?auto=format&fit=crop&w=900&q=80" alt="Tower Bridge at sunset over the Thames" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: cocktails at Sky Garden as the city lights come on</div>
+                  <p>This is the day you'll remember in five years. Start at the Tower the moment it opens — Crown Jewels first, then ravens, then the Beefeater tour if Adithya is in a good mood. Cross Tower Bridge on foot to Borough Market for stall lunch (try Padella's pasta or Bread Ahead doughnuts). Hotel break. Then up to Sky Garden — 35 floors of London laid out below, glass of wine in hand, while the toddler stares at the lights.</p>
+                  <div class="timeline-row"><span class="timeslot">9am</span><span>Tower of London opening slot</span></div>
+                  <div class="timeline-row"><span class="timeslot">12:30</span><span>Walk Tower Bridge → Borough Market lunch</span></div>
+                  <div class="timeline-row"><span class="timeslot">2pm</span><span>Bankside stroll · Tate Modern from outside · Globe</span></div>
+                  <div class="timeline-row"><span class="timeslot">4pm</span><span>Hotel break — bath, snack, dressed nicely</span></div>
+                  <div class="timeline-row"><span class="timeslot">6pm</span><span>Sky Garden booked slot · sunset over the city</span></div>
+                  <div class="timeline-row"><span class="timeslot">8pm</span><span>Casual dinner near the hotel</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag hot">Signature day</span><span class="tag">Book ahead</span><span class="tag">Best photos</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 3: Tower of London, Tower Bridge, Borough Market" data-pack="Advance tickets, water, wipes, easy lunch backup">
-            <div class="card-top"><div><div class="pill">Day 3</div><h3 style="margin-top:10px;">Tower of London, bridge views, and Borough Market</h3><p class="meta">One history-heavy day with food rewards.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1526129318478-62ed807ebdf9?auto=format&fit=crop&w=900&q=80" alt="Tower Bridge in London near the Thames" width="900" height="675" loading="lazy">
-              <div>
-                <p>This is the day for the grander medieval mood. You get one of London's strongest historic sites, a classic skyline, and then a market where everyone can eat according to mood and energy level.</p>
-                <ul class="clean">
-                  <li>Morning at the Tower of London.</li>
-                  <li>Walk around Tower Bridge and the riverside.</li>
-                  <li>Late lunch or early dinner at Borough Market.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Paid attraction</span><span class="tag">Good photo day</span><span class="tag">Market food</span></div>
-                <div class="gallery">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/e/ec/Tower_of_London_from_the_Shard_%288515883950%29.jpg" alt="Aerial view of the Tower of London" width="4728" height="3069" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/a608a24bb485042aac733d4bf3d0a48b659ed092.jpg" alt="Tower of London stone walls and towers" width="900" height="500" loading="lazy">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/London_2018_March_IMG_0663.jpg" alt="Inside Borough Market with crowds and stalls" width="4520" height="3013" loading="lazy">
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 3: Natural History Museum, Diana Playground, parents' date night" data-pack="Sitter contact details, fancier outfit, cash for cab home">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 3 · Tuesday</div>
+                  <h3 style="margin-top:10px;">Dinosaurs by day, a real dinner by night</h3>
+                  <p class="meta">Toddler reward in the morning. Adults rewarded after bedtime.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/931a9ca642a5b4178695e959b1eed87e0a7d0266.jpg" alt="Natural History Museum exterior" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: your first dinner together in London with zero toddler vigilance</div>
+                  <p>The Natural History Museum is free, magnificent, and dinosaur-stocked. Lunch at the V&A Café next door — it's in a literal Victorian-tile masterpiece room, and the world's first museum café. Diana Memorial Playground (a Peter Pan pirate ship in sand) is 10 minutes away. Back to hotel by 5pm, toddler dinner and bath, sitter at 7. You're at Dishoom Covent Garden by 7:30 — Bombay café atmosphere, the famous black daal, frozen pomegranate margaritas. Walk Soho on the way back, one cocktail at Swift or The Connaught bar. Home by 11.</p>
+                  <div class="timeline-row"><span class="timeslot">10am</span><span>Natural History Museum · dinosaurs, blue whale, Earth Hall</span></div>
+                  <div class="timeline-row"><span class="timeslot">12:30</span><span>Lunch at the V&A Café (the tile room)</span></div>
+                  <div class="timeline-row"><span class="timeslot">2:30</span><span>Diana Memorial Playground · pirate ship + sand</span></div>
+                  <div class="timeline-row"><span class="timeslot">5pm</span><span>Hotel · toddler dinner, bath, sitter briefing</span></div>
+                  <div class="timeline-row"><span class="timeslot">7:30</span><span>Dishoom Covent Garden · order the daal</span></div>
+                  <div class="timeline-row"><span class="timeslot">10pm</span><span>One cocktail at Swift Soho or walk through Covent Garden</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag hot">Date night</span><span class="tag">Babysitter</span><span class="tag">Plan ahead</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 4: Westminster Abbey, South Bank, London Eye area" data-pack="Rain cover, stroller, snacks, timed entry if booking attractions">
-            <div class="card-top"><div><div class="pill">Day 4</div><h3 style="margin-top:10px;">Westminster Abbey and a South Bank wander</h3><p class="meta">Architecture and promenade energy.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1505764706515-aa95265c5abc?auto=format&fit=crop&w=900&q=80" alt="Westminster Abbey exterior in London" width="900" height="675" loading="lazy">
-              <div>
-                <p>Keep this as an optional fuller city day. The abbey gives you the gravitas and detail you like. South Bank brings open views, walkers, buskers, and enough movement to keep things from feeling too formal.</p>
-                <ul class="clean">
-                  <li>Westminster Abbey or exterior-focused architecture walk if you prefer less indoor time.</li>
-                  <li>Walk the South Bank toward the London Eye.</li>
-                  <li>Playground pause at Jubilee Gardens.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Flexible day</span><span class="tag">Nice evening light</span><span class="tag">Can be shortened</span></div>
-                <div class="gallery">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/8f4bc3b18fa77c7aaf50285f3d1ea8ce93961f51.jpg" alt="Westminster Abbey exterior from the square" width="2970" height="1670" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/c40cc730058f89d87c0aa26f9e3903e3ec9bd90d.jpg" alt="Westminster Abbey facade" width="1440" height="959" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="Aerial view of Big Ben and Westminster" width="1500" height="1003" loading="lazy">
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 4: Thames boat to Greenwich, Royal Observatory" data-pack="Sun hat or rain layer, boat tickets, snacks for Greenwich Park climb">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 4 · Wednesday</div>
+                  <h3 style="margin-top:10px;">A whole day powered by a boat</h3>
+                  <p class="meta">Recovery from date night. Sightseeing while sitting.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="Thames and Westminster skyline from above" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: Adithya pointing at every boat for 40 minutes</div>
+                  <p>The Uber Boat (Thames Clipper) from Embankment to Greenwich is one of the best things you can do in London for under £15. Toddlers love it. You walk off into a different London — maritime, leafy, slower. Cutty Sark is a real tall ship you can walk under. The climb to the Royal Observatory rewards you with the skyline view of London. Lunch at Greenwich Market (covered, all weather). Boat back or DLR for a different ride.</p>
+                  <div class="timeline-row"><span class="timeslot">10am</span><span>Uber Boat Embankment → Greenwich (~40 min)</span></div>
+                  <div class="timeline-row"><span class="timeslot">11am</span><span>Cutty Sark · walk under the hull</span></div>
+                  <div class="timeline-row"><span class="timeslot">12pm</span><span>Climb Greenwich Park to the Observatory · skyline view</span></div>
+                  <div class="timeline-row"><span class="timeslot">1:30</span><span>Lunch at Greenwich Market</span></div>
+                  <div class="timeline-row"><span class="timeslot">4pm</span><span>Boat or DLR back · early dinner near hotel</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag">Toddler highlight</span><span class="tag">Recovery day</span><span class="tag">Boat magic</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 5: Bloomsbury, British Museum exterior, Marylebone cafes" data-pack="Slower day, cafe list, toddler lunch options">
-            <div class="card-top"><div><div class="pill">Day 5</div><h3 style="margin-top:10px;">Bloomsbury, books, and cafe-heavy wandering</h3><p class="meta">A more local-feeling day.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?auto=format&fit=crop&w=900&q=80" alt="A cozy London cafe table with pastries and coffee" width="900" height="675" loading="lazy">
-              <div>
-                <p>Every family trip needs one lower-stakes day. Bloomsbury and Marylebone give you handsome streets, independent cafes, and the chance to just drift a bit, which often ends up being the part people remember most.</p>
-                <ul class="clean">
-                  <li>British Museum area, even if you only dip in briefly.</li>
-                  <li>Cafe hopping and neighborhood walks.</li>
-                  <li>Regent's Park if the weather is behaving.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Good cafes</span><span class="tag">Elegant streets</span><span class="tag">Reset day</span></div>
-                <div class="gallery">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/67ff54d22ebe9fb16add0bd99e67f124f5aba929.jpg" alt="Architectural London cafe interior" width="2364" height="2364" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/80ca5573de71af48807156beb66b70598a11e2d6.jpg" alt="Cafe counter and pastries in London" width="784" height="560" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/deb18c978f5c0da5fe17698e5cb7734788475f37.jpg" alt="Decorative London cafe interior" width="1280" height="853" loading="lazy">
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 5: Train to the Cotswolds, settle in, pub dinner" data-pack="Smaller weekend bag, leave heavy luggage at London hotel, paperback book">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 5 · Thursday</div>
+                  <h3 style="margin-top:10px;">Storybook England begins</h3>
+                  <p class="meta">90 minutes on a train and the world looks different.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/76ee34b7aa5d3c8a3b844c9fbb954125a256e814.jpg" alt="Cotswolds stone cottages" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: walking into your inn with a fire going and a kid-sized welcome</div>
+                  <p>Most London hotels will store your big bags for two nights. Pack light. Train from Paddington to Moreton-in-Marsh, then taxi or short bus to Stow-on-the-Wold. Check in, slow afternoon, scones somewhere. Dinner at the inn or a pub with a garden — the kind where Adithya can wobble around between courses.</p>
+                  <div class="timeline-row"><span class="timeslot">11am</span><span>Paddington → Moreton-in-Marsh (90 min)</span></div>
+                  <div class="timeline-row"><span class="timeslot">1pm</span><span>Check into inn · Stow-on-the-Wold or Bourton-on-the-Water</span></div>
+                  <div class="timeline-row"><span class="timeslot">3pm</span><span>Village stroll · cream tea at a local tea room</span></div>
+                  <div class="timeline-row"><span class="timeslot">6:30</span><span>Pub dinner with a garden</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag">Train day</span><span class="tag">Slow afternoon</span><span class="tag">Stone & smoke</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 6: Indian food day and market exploration" data-pack="Restaurant reservations, wipes, spare bibs, cashless payment ready">
-            <div class="card-top"><div><div class="pill">Day 6</div><h3 style="margin-top:10px;">Markets and a proper Indian meal</h3><p class="meta">Food-first day.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=900&q=80" alt="Street food market scene in London" width="900" height="675" loading="lazy">
-              <div>
-                <p>London can do Indian food exceptionally well, and this gives you a comfort meal mid-trip. Pair it with a market so the day still has energy and movement.</p>
-                <ul class="clean">
-                  <li>Choose Borough, Portobello, or Camden depending on mood.</li>
-                  <li>Lunch from market stalls if convenient.</li>
-                  <li>Dinner at one of the Indian spots listed below.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Indian food</span><span class="tag">Market day</span><span class="tag">Flexible neighborhood</span></div>
-                <div class="gallery">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/8cf7626c8b3d79a62f1a1d848987a7ac15d4ca61.jpg" alt="Indian restaurant storefront in London" width="1280" height="720" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/006965aa4ca87d1a5046706ecf4f351f0d945d40.jpg" alt="Indian thali meal in London" width="1500" height="1000" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/eafd02db5348f730226aa3d69d68f6e4287e130c.jpg" alt="Indian restaurant interior in London" width="1920" height="1281" loading="lazy">
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 6: Cotswold Farm Park & a postcard village" data-pack="Wellies or sturdy shoes, change of clothes for Adithya, camera, picnic blanket">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 6 · Friday</div>
+                  <h3 style="margin-top:10px;">Farm park morning, fairy-tale village afternoon</h3>
+                  <p class="meta">The Cotswolds day with structure. Anchor activities so it doesn't feel like staring at sheep.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/e469462718c8787166f2e92ef8279f57aa43cc68.jpg" alt="Cotswolds village with cottages" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: Adithya petting a lamb, you ten feet away with a coffee</div>
+                  <p>Cotswold Farm Park (Adam Henson's, ~20 min by taxi) is rare-breed animals, a tractor ride, an adventure playground — designed for exactly your kid's age. Pub lunch nearby. Afternoon: Castle Combe ("England's prettiest village") or Bibury for Arlington Row, the most photographed cottages in England. Cream tea. Back to the inn for dinner.</p>
+                  <div class="timeline-row"><span class="timeslot">9:30</span><span>Cotswold Farm Park · 2-3 hours easily</span></div>
+                  <div class="timeline-row"><span class="timeslot">12:30</span><span>Pub lunch in a nearby village</span></div>
+                  <div class="timeline-row"><span class="timeslot">2:30</span><span>Castle Combe OR Bibury · the photo village</span></div>
+                  <div class="timeline-row"><span class="timeslot">4pm</span><span>Cream tea</span></div>
+                  <div class="timeline-row"><span class="timeslot">7pm</span><span>Dinner at the inn</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag hot">Memory anchor</span><span class="tag">Farm day</span><span class="tag">Photo day</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 7 and 8: Cotswolds countryside break" data-pack="Train tickets, carrier, countryside shoes, baby layers">
-            <div class="card-top"><div><div class="pill">Days 7-8</div><h3 style="margin-top:10px;">Countryside break in the Cotswolds</h3><p class="meta">The trip's change of mood.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=900&q=80" alt="Countryside village street with stone houses in England" width="900" height="675" loading="lazy">
-              <div>
-                <p>This is where the trip gets more memorable. A small countryside shift gives you stone villages, quieter mornings, and that classic English landscape mood without needing a complicated road trip.</p>
-                <ul class="clean">
-                  <li>Train from London Paddington toward the Cotswolds area.</li>
-                  <li>Stay in one village base for two nights.</li>
-                  <li>Keep plans loose. Walk, browse, snack, and let the place do the work.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Train trip</span><span class="tag">Countryside</span><span class="tag">Low-stress excitement</span></div>
-                <div class="gallery">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/76ee34b7aa5d3c8a3b844c9fbb954125a256e814.jpg" alt="Cotswolds stone cottages" width="2048" height="1365" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/e469462718c8787166f2e92ef8279f57aa43cc68.jpg" alt="Cotswolds village with cottages and gardens" width="2490" height="1660" loading="lazy">
-                  <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/db3beb3dd1616a7b7ef9edb9f4dc209dc8cbe772.jpg" alt="Village lane in the Cotswolds" width="1000" height="1500" loading="lazy">
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 7: Back to London + afternoon tea" data-pack="Photo-ready outfit for tea, bring something for Adithya to eat at tea time">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 7 · Saturday</div>
+                  <h3 style="margin-top:10px;">Back to the city — with a treat</h3>
+                  <p class="meta">A slow morning. A train. Then one of London's most photogenic rooms.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?auto=format&fit=crop&w=900&q=80" alt="Afternoon tea pastries on a marble table" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: afternoon tea in the pink room at Sketch</div>
+                  <p>Sleep in. Pack at your own pace. Train back to London late morning. Drop bags at hotel. Sketch's "Gallery" room is a millennial-pink dream with egg-shaped pods for bathrooms — it's a whole experience. They'll seat you with a toddler, and you'll be done in 90 minutes. If Sketch feels too "scene-y," Brown's Hotel is the warm classic option. Evening: easy, light dinner.</p>
+                  <div class="timeline-row"><span class="timeslot">10am</span><span>Slow morning · cottage breakfast</span></div>
+                  <div class="timeline-row"><span class="timeslot">12pm</span><span>Train back to London</span></div>
+                  <div class="timeline-row"><span class="timeslot">3:30</span><span>Afternoon tea · Sketch or Brown's Hotel</span></div>
+                  <div class="timeline-row"><span class="timeslot">7pm</span><span>Easy hotel-area dinner</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag">Iconic London</span><span class="tag">Photo-worthy</span><span class="tag">Reset</span></div>
                 </div>
               </div>
             </div>
           </article>
 
-          <article class="day-card selectable" data-category="itinerary" data-title="Day 9: Buffer day and departure prep" data-pack="Laundry, repacking cubes, airport transfer plan, backup snacks">
-            <div class="card-top"><div><div class="pill">Day 9</div><h3 style="margin-top:10px;">Buffer day, favorite repeat, and departure prep</h3><p class="meta">Never waste the final day by overcommitting.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <div class="day-layout">
-              <img class="thumb" src="https://images.unsplash.com/photo-1461532257246-777de18cd58b?auto=format&fit=crop&w=900&q=80" alt="Quiet London street with storefronts and walking pedestrians" width="900" height="675" loading="lazy">
-              <div>
-                <p>Families usually need this. Use the final day to revisit a favorite place, grab forgotten gifts, and avoid that unpleasant last-night scramble.</p>
-                <ul class="clean">
-                  <li>Keep one meal easy and familiar.</li>
-                  <li>Do laundry or reset bags if your stay allows it.</li>
-                  <li>Confirm airport transfer and document folder.</li>
-                </ul>
-                <div class="tag-row"><span class="tag">Highly recommended</span><span class="tag">Stress reduction</span><span class="tag">Departure buffer</span></div>
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 8: Camden Market, Primrose Hill, the big farewell dinner" data-pack="Day pack, dinner reservation confirmed, comfy shoes, evening jacket">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 8 · Sunday</div>
+                  <h3 style="margin-top:10px;">Camden, canals, and a dinner you'll talk about</h3>
+                  <p class="meta">The day that's different from every other day. Save it for last.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://images.unsplash.com/photo-1481833761820-0509d3217039?auto=format&fit=crop&w=900&q=80" alt="London market scene with food stalls" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: dinner at Gymkhana or Hoppers — your splurge meal of the trip</div>
+                  <p>Camden Market is the opposite of Borough — vintage, vinyl, street art, and food stalls. Walk along Regent's Canal to Primrose Hill, climb the hill for the second-best skyline view of the trip (after Sky Garden), picnic at the top. Hotel break. Then the big dinner. Gymkhana is Michelin-starred Indian, takes early reservations, and is doable with a 6pm seating. Hoppers is Sri Lankan, more casual, equally exciting. Walk through Covent Garden or Soho after — London at night, lit up, you with a kid in a stroller.</p>
+                  <div class="timeline-row"><span class="timeslot">11am</span><span>Camden Market · stable yards, food stalls, vintage</span></div>
+                  <div class="timeline-row"><span class="timeslot">1pm</span><span>Walk Regent's Canal → Primrose Hill</span></div>
+                  <div class="timeline-row"><span class="timeslot">2pm</span><span>Picnic at the top · skyline view</span></div>
+                  <div class="timeline-row"><span class="timeslot">4pm</span><span>Hotel break</span></div>
+                  <div class="timeline-row"><span class="timeslot">6pm</span><span>Dinner · Gymkhana / Hoppers / Dishoom Carnaby</span></div>
+                  <div class="timeline-row"><span class="timeslot">8:30</span><span>Walk Soho · stroller through the lights</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag hot">Trip finale</span><span class="tag">Big meal</span><span class="tag">London nightlife</span></div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="day-card selectable" data-category="itinerary" data-title="Day 9: Buffer, last cup of tea, fly home" data-pack="Heathrow Express ticket, airport snacks, passport pouch, kid entertainment">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="pill">Day 9 · Monday</div>
+                  <h3 style="margin-top:10px;">The day you won't regret keeping</h3>
+                  <p class="meta">No big plans. That's the point.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <div class="day-layout">
+                <img class="thumb" src="https://images.unsplash.com/photo-1461532257246-777de18cd58b?auto=format&fit=crop&w=900&q=80" alt="Quiet London street with storefronts" loading="lazy">
+                <div>
+                  <div class="moment">Big moment: that one perfect last coffee where nothing is rushed</div>
+                  <p>Trips with toddlers go sideways when the final morning is a scramble. Don't skip this. Revisit a favorite cafe. Grab the gift you forgot. Repack at human pace. Heathrow Express from Paddington to LHR is 15 minutes — leave 3 hours before the flight.</p>
+                  <div class="timeline-row"><span class="timeslot">10am</span><span>Slow cafe breakfast · favorite spot</span></div>
+                  <div class="timeline-row"><span class="timeslot">12pm</span><span>Last gift shop or souvenir stop</span></div>
+                  <div class="timeline-row"><span class="timeslot">1pm</span><span>Final repack at the hotel</span></div>
+                  <div class="timeline-row"><span class="timeslot">3pm</span><span>Heathrow Express · check in</span></div>
+                  <div class="tag-row" style="margin-top:var(--space-4);"><span class="tag">No-stress</span><span class="tag">Highly recommended</span></div>
+                </div>
               </div>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="stays" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">Interesting stays</div><h3>Places with a bit more character</h3></div><p class="section-copy">These are not booking links. They are stay styles to help you decide the shape of the trip. Costs are rough mid-range estimates for family-friendly options and vary by date.</p></div>
+      <section id="stays" class="panel">
+        <div class="section-head">
+          <div class="eyebrow">Step 3 — where to sleep</div>
+          <h3 style="font-size:var(--text-xl);">Three stays, two cities</h3>
+          <p class="section-copy">Stay styles, not specific bookings. Look for kitchenette, lift access, crib, and walking distance to a Tube stop.</p>
+        </div>
         <div class="stay-grid">
-          <article class="stay-card selectable" data-category="stay" data-title="South Kensington family apartment-hotel" data-pack="Crib request, laundry access, kitchenette supplies">
-            <img class="thumb" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Elegant London hotel room with family-friendly layout" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><div class="date-badge">Suggested dates: Sep 13 to Sep 17</div><h3>South Kensington apartment-hotel</h3><p class="meta">Best for museums, calm streets, and beautiful architecture nearby.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Why it works: polished, walkable, and calm enough for stroller naps.</li><li>What to look for: kitchenette, lift access, laundry, crib, and enough floor space.</li><li><span class="price">Typical range:</span> roughly £285 to £365 per night when booked well ahead.</li></ul><div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=South+Kensington+London+aparthotel" target="_blank" rel="noopener noreferrer">Search South Kensington aparthotels</a><a href="https://www.hotels.com/Hotel-Search?destination=South%20Kensington%2C%20London%2C%20England%2C%20United%20Kingdom" target="_blank" rel="noopener noreferrer">Compare South Kensington family stays</a></div>
-            <div class="tag-row"><span class="tag">Refined</span><span class="tag">Museum base</span><span class="tag">Low chaos</span></div>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/931a9ca642a5b4178695e959b1eed87e0a7d0266.jpg" alt="South Kensington museum district architecture" width="1280" height="864" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/67ff54d22ebe9fb16add0bd99e67f124f5aba929.jpg" alt="Sophisticated London cafe interior near museum neighborhoods" width="2364" height="2364" loading="lazy">
+          <article class="stay-card selectable" data-category="stay" data-title="South Kensington apartment-hotel (London Days 1-4)" data-pack="Crib request, kitchenette stock list, lift access confirmation">
+            <img class="thumb" src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=80" alt="Polished London hotel room" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="date-badge">Days 1–4 · London base</div>
+                  <h3 style="margin-top:10px;">South Kensington apartment-hotel</h3>
+                  <p class="meta">Museums on your doorstep. Stroller-friendly streets. Quiet at night.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Why here: walk to Natural History Museum, V&A, and Hyde Park.</li><li>Must-haves: kitchenette, lift, washing machine, crib.</li><li><strong>~£280–£365/night</strong> when booked early.</li></ul>
+              <div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=South+Kensington+London+aparthotel" target="_blank" rel="noopener noreferrer">Search South Kensington aparthotels</a></div>
             </div>
           </article>
-          <article class="stay-card selectable" data-category="stay" data-title="Marylebone or Bloomsbury boutique stay" data-pack="Stair access check, quiet room request, blackout curtains">
-            <img class="thumb" src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80" alt="Boutique hotel bedroom with warm lighting" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><div class="date-badge">Suggested dates: Sep 17 to Sep 20</div><h3>Marylebone or Bloomsbury boutique stay</h3><p class="meta">Best for cafe culture, bookstores, and central wandering.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Why it works: lively but not frantic, with lovely walking texture.</li><li>What to look for: family room or one-bedroom apartment setup.</li><li><span class="price">Typical range:</span> roughly £255 to £345 per night when booked early.</li></ul><div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=Marylebone+London+family+hotel" target="_blank" rel="noopener noreferrer">Search Marylebone family hotels</a><a href="https://www.booking.com/searchresults.html?ss=Bloomsbury+London+aparthotel" target="_blank" rel="noopener noreferrer">Search Bloomsbury apartment stays</a></div>
-            <div class="tag-row"><span class="tag">Neighborhood feel</span><span class="tag">Cafes</span><span class="tag">Central</span></div>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/80ca5573de71af48807156beb66b70598a11e2d6.jpg" alt="Cafe and neighborhood mood in central London" width="784" height="560" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/deb18c978f5c0da5fe17698e5cb7734788475f37.jpg" alt="Boutique-style cafe mood in London" width="1280" height="853" loading="lazy">
+
+          <article class="stay-card selectable" data-category="stay" data-title="Cotswolds inn or cottage (Days 5-6)" data-pack="Layer for cool mornings, baby monitor if separate room, taxi numbers saved">
+            <img class="thumb" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Cozy English cottage" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="date-badge">Days 5–6 · Cotswolds</div>
+                  <h3 style="margin-top:10px;">Village inn near Stow or Bourton</h3>
+                  <p class="meta">Walking distance to a village center, breakfast included, garden if you can.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Best villages: Stow-on-the-Wold, Bourton-on-the-Water, Broadway.</li><li>Look for: ground floor option, garden, family room.</li><li><strong>~£230–£320/night</strong>, varies by inn.</li></ul>
+              <div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=Stow-on-the-Wold+inn" target="_blank" rel="noopener noreferrer">Search Stow-on-the-Wold inns</a><a href="https://www.booking.com/searchresults.html?ss=Bourton-on-the-Water+hotel" target="_blank" rel="noopener noreferrer">Search Bourton-on-the-Water stays</a></div>
             </div>
           </article>
-          <article class="stay-card selectable" data-category="stay" data-title="Riverside South Bank family hotel" data-pack="Noise check, extra time for tourist crowds, stroller-friendly room">
-            <img class="thumb" src="https://images.unsplash.com/photo-1496417263034-38ec4f0b665a?auto=format&fit=crop&w=900&q=80" alt="Hotel room with city skyline window view" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><div class="date-badge">Suggested dates: Sep 13 to Sep 17</div><h3>South Bank family hotel</h3><p class="meta">Best for skyline energy and easy evening walks.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Why it works: dramatic views and immediate sightseeing atmosphere.</li><li>Trade-off: slightly more tourist traffic and sometimes tighter room sizes.</li><li><span class="price">Typical range:</span> roughly £310 to £410 per night for well-rated family rooms.</li></ul><div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=South+Bank+London+family+hotel" target="_blank" rel="noopener noreferrer">Search South Bank family hotels</a><a href="https://www.hotels.com/Hotel-Search?destination=South%20Bank%2C%20London%2C%20England%2C%20United%20Kingdom" target="_blank" rel="noopener noreferrer">Compare South Bank stays</a></div>
-            <div class="tag-row"><span class="tag">Views</span><span class="tag">Excitement</span><span class="tag">Good evenings</span></div>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="Westminster and Thames skyline view" width="1500" height="1003" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/2922694c2b3a7b1bad4817032cbfb6a32e88f0ce.jpg" alt="Borough Market entrance and South Bank mood" width="1000" height="750" loading="lazy">
-            </div>
-          </article>
-          <article class="stay-card selectable" data-category="stay" data-title="Cotswolds inn or cottage stay" data-pack="Train timing, car seat if hiring car, baby monitor, layers">
-            <img class="thumb" src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80" alt="Cozy countryside cottage in England" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><div class="date-badge">Suggested dates: Sep 20 to Sep 22</div><h3>Cotswolds inn or cottage stay</h3><p class="meta">Best for your countryside switch-up.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Why it works: the trip breathes differently here, which can be wonderful with a toddler.</li><li>What to look for: short walk to village center, breakfast included, ground-floor access if possible.</li><li><span class="price">Typical range:</span> roughly £235 to £320 per night for village inns and compact cottages.</li></ul><div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=Cotswolds+England+inn" target="_blank" rel="noopener noreferrer">Search Cotswolds inns</a><a href="https://www.booking.com/searchresults.html?ss=Bourton-on-the-Water+England+hotel" target="_blank" rel="noopener noreferrer">Search Bourton-on-the-Water stays</a></div>
-            <div class="tag-row"><span class="tag">Countryside</span><span class="tag">Quiet mornings</span><span class="tag">Memorable</span></div>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/76ee34b7aa5d3c8a3b844c9fbb954125a256e814.jpg" alt="Cotswolds cottage row for stay inspiration" width="2048" height="1365" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/e469462718c8787166f2e92ef8279f57aa43cc68.jpg" alt="Cotswolds village stay atmosphere" width="2490" height="1660" loading="lazy">
+
+          <article class="stay-card selectable" data-category="stay" data-title="Marylebone or back to South Kensington (Days 7-8)" data-pack="Same hotel = no repack hassle, ask to hold a room">
+            <img class="thumb" src="https://images.unsplash.com/photo-1445019980597-93fa8acb246c?auto=format&fit=crop&w=900&q=80" alt="Boutique London hotel room" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div>
+                  <div class="date-badge">Days 7–8 · Final stretch</div>
+                  <h3 style="margin-top:10px;">Same London hotel or switch to Marylebone</h3>
+                  <p class="meta">Easiest: ask your South Ken hotel to hold the room. Or switch for a different neighborhood vibe.</p>
+                </div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox"></label>
+              </div>
+              <ul class="clean"><li>If switching, Marylebone has the best cafes and is walking distance to Regent's Park.</li><li>Easier with a toddler: just stay put in South Ken.</li><li><strong>~£255–£345/night</strong> in Marylebone.</li></ul>
+              <div class="hotel-links"><a href="https://www.booking.com/searchresults.html?ss=Marylebone+London+family+hotel" target="_blank" rel="noopener noreferrer">Search Marylebone family hotels</a></div>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="food" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">Food ideas</div><h3>Cuisine and rough cost bands</h3></div><p class="section-copy">Costs are practical planning numbers per meal for two adults, with toddler sharing food or eating lightly. Exact menu prices change, so use these as shape rather than gospel.</p></div>
+      <section id="food" class="panel">
+        <div class="section-head">
+          <div class="eyebrow">Step 4 — food & nights</div>
+          <h3 style="font-size:var(--text-xl);">The meals worth remembering</h3>
+          <p class="section-copy">Two big nights, a lot of cafes, one afternoon tea. Costs are per meal for two adults; toddler usually shares.</p>
+        </div>
         <div class="food-grid">
-          <article class="food-card selectable" data-category="food" data-title="Borough Market food stop" data-pack="Napkins, baby spoon, highchair not guaranteed">
-            <img class="thumb" src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=900&q=80" alt="Borough Market style food hall scene" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Borough Market</h3><p class="meta">Cuisine: mixed, from British bakes to global street food.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Best for: flexible appetites and a fun atmosphere.</li><li><span class="price">Rough cost:</span> £25 to £45 for a casual shared meal setup.</li><li>Good use case: lunch after the Tower area.</li></ul>
-            <div class="gallery two">
-              <img src="https://upload.wikimedia.org/wikipedia/commons/2/2d/London_2018_March_IMG_0663.jpg" alt="Borough Market food and crowd scene" width="4520" height="3013" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/2922694c2b3a7b1bad4817032cbfb6a32e88f0ce.jpg" alt="Borough Market entrance" width="1000" height="750" loading="lazy">
+          <article class="food-card selectable" data-category="food" data-title="Sky Garden cocktails at sunset (Day 2)" data-pack="Smart-casual outfit, booked time slot, warm layer">
+            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="London skyline view" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div><div class="pill accent">Free entry · book ahead</div><h3 style="margin-top:8px;">Sky Garden, sunset</h3><p class="meta">Cocktails or coffee with London at your feet.</p></div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Best slot: 1 hour before sunset (varies by season; September ~7pm).</li><li><strong>~£15-25</strong> for two cocktails. Snacks extra.</li><li>Toddlers welcome. Stroller fine.</li></ul>
             </div>
           </article>
-          <article class="food-card selectable" data-category="food" data-title="Dishoom-style Indian meal in London" data-pack="Reservation, toddler-safe order, bibs, wipes">
-            <img class="thumb" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Stylish Indian restaurant interior" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Dishoom or similar polished Indian dinner</h3><p class="meta">Cuisine: Indian, Bombay café style and comfort-forward plates.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Best for: one satisfying, stylish dinner in a lively room.</li><li><span class="price">Rough cost:</span> £45 to £75 for two adults, before drinks.</li><li>Use it mid-trip when you want something familiar but still special.</li></ul>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/eafd02db5348f730226aa3d69d68f6e4287e130c.jpg" alt="Indian restaurant interior" width="1920" height="1281" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/006965aa4ca87d1a5046706ecf4f351f0d945d40.jpg" alt="Indian dishes and plates" width="1500" height="1000" loading="lazy">
+
+          <article class="food-card selectable" data-category="food" data-title="Dishoom Covent Garden — date night dinner (Day 3)" data-pack="Reservation 4 weeks ahead, sitter confirmed">
+            <img class="thumb" src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80" alt="Stylish Indian restaurant interior" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div><div class="pill">Date night</div><h3 style="margin-top:8px;">Dishoom Covent Garden</h3><p class="meta">Bombay-café atmosphere, polished but loud. The black daal is famous for a reason.</p></div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Try: black daal, chicken ruby, pau bhaji, frozen pomegranate margarita.</li><li><strong>~£60-90</strong> for two with cocktails.</li><li>Books up — reserve 2-4 weeks ahead.</li></ul>
             </div>
           </article>
-          <article class="food-card selectable" data-category="food" data-title="South Indian meal in outer London" data-pack="Transit time, toddler meal backup, cashless payment">
-            <img class="thumb" src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=900&q=80" alt="South Indian dosa meal with chutneys" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>South Indian outing</h3><p class="meta">Cuisine: dosa, idli, thali, and regional comfort food.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Best for: an authentic comfort meal if you want a break from sightseeing food.</li><li><span class="price">Rough cost:</span> £25 to £45 for two adults.</li><li>This works best on a lower-pressure day.</li></ul>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/006965aa4ca87d1a5046706ecf4f351f0d945d40.jpg" alt="South Indian thali and meal spread" width="1500" height="1000" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/8cf7626c8b3d79a62f1a1d848987a7ac15d4ca61.jpg" alt="Indian restaurant exterior in London" width="1280" height="720" loading="lazy">
+
+          <article class="food-card selectable" data-category="food" data-title="Afternoon tea at Sketch (Day 7)" data-pack="Reservation, photo-ready outfit, light lunch beforehand">
+            <img class="thumb" src="https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?auto=format&fit=crop&w=900&q=80" alt="Pastries and tea setup" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div><div class="pill">Photo memory</div><h3 style="margin-top:8px;">Sketch — the pink Gallery room</h3><p class="meta">London's most-photographed restaurant. Egg-pod bathrooms. Toddler-tolerant, but plan around it.</p></div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Alternative: Brown's Hotel (classic, warmer with kids).</li><li><strong>~£75-95 per person</strong> at Sketch · £60-75 at Brown's.</li><li>Book 4-6 weeks ahead.</li></ul>
             </div>
           </article>
-          <article class="food-card selectable" data-category="food" data-title="London cafe breakfast and pastry stops" data-pack="Portable snacks, toddler cup, quick in-and-out setup">
-            <img class="thumb" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Specialty coffee and pastries on a cafe table" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Cafe mornings</h3><p class="meta">Cuisine: coffee, pastries, eggs, sandwiches, brunch plates.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Best for: easy starts and architecture-plus-strolling neighborhoods.</li><li><span class="price">Rough cost:</span> £18 to £35 for a relaxed breakfast stop.</li><li>Use Marylebone, Bloomsbury, or South Kensington for this.</li></ul>
-            <div class="gallery two">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/67ff54d22ebe9fb16add0bd99e67f124f5aba929.jpg" alt="Calm cafe interior in London" width="2364" height="2364" loading="lazy">
-              <img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/80ca5573de71af48807156beb66b70598a11e2d6.jpg" alt="Cafe counter with pastries" width="784" height="560" loading="lazy">
+
+          <article class="food-card selectable" data-category="food" data-title="Gymkhana or Hoppers — the farewell dinner (Day 8)" data-pack="6pm reservation, dressy outfit, cab home plan">
+            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/eafd02db5348f730226aa3d69d68f6e4287e130c.jpg" alt="Indian restaurant interior" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div><div class="pill accent">Big dinner</div><h3 style="margin-top:8px;">Gymkhana (or Hoppers)</h3><p class="meta">Michelin-starred Indian. Take the 6pm seating so the toddler is still functional.</p></div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Gymkhana: tasting menu or à la carte, both excellent.</li><li>Hoppers (Sri Lankan): cheaper, livelier, equally memorable.</li><li><strong>~£150-220</strong> for two at Gymkhana · £80-130 at Hoppers.</li></ul>
+            </div>
+          </article>
+
+          <article class="food-card selectable" data-category="food" data-title="Borough Market lunch (Day 2)" data-pack="Cash and card, wet wipes, water bottle">
+            <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/2/2d/London_2018_March_IMG_0663.jpg" alt="Borough Market food stalls" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div><div class="pill">Lunch stop</div><h3 style="margin-top:8px;">Borough Market</h3><p class="meta">London's most photogenic food market. Stalls, sit-down, all of it.</p></div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Eat: Padella (pasta queue moves fast), Bread Ahead doughnuts, Kappacasein cheese toastie.</li><li><strong>~£25-40</strong> for a shared lunch.</li><li>Closed Sundays. Plan accordingly.</li></ul>
+            </div>
+          </article>
+
+          <article class="food-card selectable" data-category="food" data-title="Cafe mornings — Marylebone, Bloomsbury, South Ken" data-pack="Cash optional, stroller-friendly cafes only">
+            <img class="thumb" src="https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=900&q=80" alt="Cafe coffee and pastries" loading="lazy" style="border-radius:1.5rem 1.5rem 0 0;">
+            <div style="padding:var(--space-5);">
+              <div class="card-top">
+                <div><div class="pill">Daily ritual</div><h3 style="margin-top:8px;">Cafe mornings</h3><p class="meta">Where the trip slows down. London does this exceptionally well.</p></div>
+                <label class="select-wrap">On <input class="toggle selector" type="checkbox" checked></label>
+              </div>
+              <ul class="clean"><li>Try: Monocle Café (Marylebone), Redemption Roasters (Bloomsbury), Farm Girl (Notting Hill).</li><li><strong>~£18-30</strong> for two with pastries.</li><li>Use cafe mornings as your "reset" between big days.</li></ul>
             </div>
           </article>
         </div>
       </section>
 
-      <section id="extras" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">More attractions to consider</div><h3>Swap-in options</h3></div><p class="section-copy">These are the pieces that make the plan flexible. Choose the version of London that fits your energy that week, not the version that looks best on paper.</p></div>
+      <section id="extras" class="panel">
+        <div class="section-head">
+          <div class="eyebrow">Optional swap-ins</div>
+          <h3 style="font-size:var(--text-xl);">If you want to trade a day</h3>
+          <p class="section-copy">All of these are good. None are needed. Swap them for anything in the main itinerary if the mood says so.</p>
+        </div>
         <div class="swap-grid">
-          <article class="option-card selectable" data-category="extra" data-title="Hampton Court Palace and gardens" data-pack="Train tickets, snacks, stroller, palace timing">
-            <img class="thumb" src="https://images.unsplash.com/photo-1513026705753-bc3fffca8bf4?auto=format&fit=crop&w=900&q=80" alt="Historic palace garden setting in England" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Hampton Court Palace</h3><p class="meta">Swap for: one London day if you want royal history and gardens.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Good for architecture and outdoor space.</li><li>Feels grand without the same density as central London.</li></ul>
+          <article class="option-card selectable" data-category="extra" data-title="West End matinee — Lion King or Matilda" data-pack="Toddler-friendly seats, snacks, mid-week timing">
+            <div style="padding:var(--space-5);">
+              <div class="pill">Theatre</div>
+              <h3 style="margin-top:8px;">A West End matinee</h3>
+              <p class="meta">Both adults love it. <em>The Lion King</em> works for toddlers around 2+; Matilda is best for kids 5+. If Adithya is older by Sept 2026, this becomes worth it.</p>
+              <label class="select-wrap" style="margin-top:var(--space-3);">On <input class="toggle selector" type="checkbox"></label>
+            </div>
           </article>
-          <article class="option-card selectable" data-category="extra" data-title="Greenwich day" data-pack="River boat booking, jacket, playground stop">
-            <img class="thumb" src="https://images.unsplash.com/photo-1533929736458-ca588d08c8be?auto=format&fit=crop&w=900&q=80" alt="Greenwich park view toward London skyline" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Greenwich by boat</h3><p class="meta">Swap for: a scenic day with river travel and open views.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Excellent for a toddler who enjoys boats and open air.</li><li>Mixes movement, skyline, and lighter sightseeing.</li></ul>
+          <article class="option-card selectable" data-category="extra" data-title="Hampton Court Palace day" data-pack="Train tickets, picnic, weather check">
+            <div style="padding:var(--space-5);">
+              <div class="pill">Royal day</div>
+              <h3 style="margin-top:8px;">Hampton Court Palace</h3>
+              <p class="meta">Henry VIII's palace + huge gardens + the famous hedge maze. Swap for Day 4 if you'd rather have grounds than a boat.</p>
+              <label class="select-wrap" style="margin-top:var(--space-3);">On <input class="toggle selector" type="checkbox"></label>
+            </div>
           </article>
-          <article class="option-card selectable" data-category="extra" data-title="Notting Hill and Portobello Road" data-pack="Weekend timing, stroller, crowd tolerance">
-            <img class="thumb" src="https://images.unsplash.com/photo-1505764706515-aa95265c5abc?auto=format&fit=crop&w=900&q=80" alt="Colorful street and market neighborhood scene" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Notting Hill and Portobello Road</h3><p class="meta">Swap for: markets, facades, and pretty street wandering.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Best on a day when you want shopping and visual charm.</li><li>Strong choice if architecture and street texture matter more than museum time.</li></ul>
+          <article class="option-card selectable" data-category="extra" data-title="Windsor Castle day trip" data-pack="Train tickets, passport copies, comfy shoes">
+            <div style="padding:var(--space-5);">
+              <div class="pill">Castle day</div>
+              <h3 style="margin-top:8px;">Windsor Castle</h3>
+              <p class="meta">Easier than Cotswolds — half a day by train. Use this if you decide you don't want a 2-night countryside trip.</p>
+              <label class="select-wrap" style="margin-top:var(--space-3);">On <input class="toggle selector" type="checkbox"></label>
+            </div>
           </article>
-          <article class="option-card selectable" data-category="extra" data-title="Windsor day trip" data-pack="Passport copies, train plan, rain layer, toddler shoes">
-            <img class="thumb" src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=80" alt="English castle and green landscape mood image" width="900" height="675" loading="lazy">
-            <div class="card-top"><div><h3>Windsor</h3><p class="meta">Swap for: a simpler out-of-city excursion than a deeper countryside move.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Easy rail option with a clear focal sight.</li><li>Good if you want one neat day trip instead of a 2-night countryside split.</li></ul>
-          </article>
-        </div>
-      </section>
-
-
-      <section id="activities" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">Market attractions and activities</div><h3>Worth adding to the trip</h3></div><p class="section-copy">Yes, absolutely. London gets better when you mix landmark visiting with moving experiences such as markets, river rides, and open-air neighborhoods.</p></div>
-        <div class="swap-grid">
-          <article class="option-card selectable" data-category="extra" data-title="Thames sightseeing cruise" data-pack="Book flex tickets, light jacket, stroller fold check">
-            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="Thames and Westminster skyline from above" width="1500" height="1003" loading="lazy">
-            <div class="card-top"><div><h3>Thames river cruise</h3><p class="meta">One of the easiest wins with a toddler.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Why it works: you keep sightseeing while sitting down, which is gold with a child.</li><li>Pricing: Thames River Sightseeing lists flexible one-way cruises from £9.25, Westminster to Greenwich from £10.90, and hop-on hop-off passes from £16.50.</li><li>Best use: pair it with Westminster, Tower Bridge, or Greenwich.</li></ul>
-            <div class="gallery two"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f9b4d1de92c3c06ff30f00909a9f99a427378a63.jpg" alt="Big Ben from the Thames area" width="873" height="1430" loading="lazy"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/2922694c2b3a7b1bad4817032cbfb6a32e88f0ce.jpg" alt="South Bank and market area near the river" width="1000" height="750" loading="lazy"></div>
-          </article>
-          <article class="option-card selectable" data-category="extra" data-title="Borough Market food roam" data-pack="Come hungry, wipes, avoid peak crush with toddler">
-            <img class="thumb" src="https://upload.wikimedia.org/wikipedia/commons/2/2d/London_2018_March_IMG_0663.jpg" alt="Borough Market interior with food stalls" width="4520" height="3013" loading="lazy">
-            <div class="card-top"><div><h3>Borough Market</h3><p class="meta">A genuinely strong choice, not just tourist filler.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>Worth it if you like food culture, browsing, and having lots of fallback options.</li><li>Borough Market is one of London's oldest food markets and is known for high-quality food and social atmosphere.</li><li>Best use: lunch, early dinner, or snack-stacking after Tower Bridge or South Bank.</li></ul>
-            <div class="gallery two"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/5892a791a6bad0792382ef96dae97b7ee54f6472.jpg" alt="Food display at Borough Market" width="3264" height="2448" loading="lazy"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/2922694c2b3a7b1bad4817032cbfb6a32e88f0ce.jpg" alt="Borough Market entrance" width="1000" height="750" loading="lazy"></div>
-          </article>
-          <article class="option-card selectable" data-category="extra" data-title="Big Ben exterior stop" data-pack="Photo stop, short walk, no ticket needed">
-            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/9b475f213d541044d8d083bb0d7d046966762848.jpg" alt="Big Ben with Westminster Bridge" width="1920" height="1080" loading="lazy">
-            <div class="card-top"><div><h3>Is going on Big Ben worth it?</h3><p class="meta">Short answer: seeing it, yes. Going inside, probably not for this trip.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox" checked></label></div>
-            <ul class="clean"><li>The official Parliament tours are the right route for booking access, but Big Ben access is more limited than simply seeing Westminster from outside.</li><li>For your trip, the exterior experience is the better value: dramatic views, no logistical drag, and easy to combine with the river, Westminster Abbey, and South Bank.</li><li>I would not make an interior Big Ben visit a priority with an 18-month-old unless you are both especially excited by it.</li></ul>
-            <div class="gallery two"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f9b4d1de92c3c06ff30f00909a9f99a427378a63.jpg" alt="Big Ben and buses in Westminster" width="873" height="1430" loading="lazy"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="Aerial Westminster and Big Ben" width="1500" height="1003" loading="lazy"></div>
+          <article class="option-card selectable" data-category="extra" data-title="Notting Hill + Portobello Road" data-pack="Saturday for the market, comfy shoes, camera">
+            <div style="padding:var(--space-5);">
+              <div class="pill">Pretty streets</div>
+              <h3 style="margin-top:8px;">Notting Hill</h3>
+              <p class="meta">Pastel houses, Portobello Road market (Saturdays best), bookshops. Swap for Camden if you want pretty rather than grungy.</p>
+              <label class="select-wrap" style="margin-top:var(--space-3);">On <input class="toggle selector" type="checkbox"></label>
+            </div>
           </article>
         </div>
       </section>
 
-
-      <section id="flights" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">Flight options to consider</div><h3>IAD to LHR planning options</h3></div><p class="section-copy">September pricing shifts, but these current public fare references help frame the right booking zone.</p></div>
+      <section id="pricing" class="panel">
+        <div class="section-head">
+          <div class="eyebrow">Step 5 — the money</div>
+          <h3 style="font-size:var(--text-xl);">What this costs</h3>
+          <p class="section-copy">Mid-range comfort estimate for 2 adults and 1 toddler over 9 days. Generous, not extravagant.</p>
+        </div>
         <div class="price-grid">
-          <article class="price-card"><span class="meta">Virgin Atlantic direct</span><strong>From $852</strong><p class="meta">Example fare published for Sep 13 to Sep 22, 2026. Good for simplicity and direct routing.</p><div class="hotel-links"><a href="https://flights.virginatlantic.com/en-us/flights-from-washington-dc-to-london" target="_blank" rel="noopener noreferrer">View Virgin Atlantic fares</a></div></article>
-          <article class="price-card"><span class="meta">Expedia market snapshot</span><strong>Roundtrip from $611</strong><p class="meta">Useful as a lower-bound market check, though actual ideal dates and baggage rules vary.</p><div class="hotel-links"><a href="https://www.expedia.com/lp/flights/iad/lhr/washington-to-london" target="_blank" rel="noopener noreferrer">View Expedia fare snapshot</a></div></article>
-          <article class="price-card"><span class="meta">How I would use this</span><strong>Target zone: $700 to $950</strong><p class="meta">Direct flights closer to this band are worth serious consideration for comfort with a toddler.</p></article>
-          <article class="price-card"><span class="meta">Booking approach</span><strong>Watch 2 to 3 date sets</strong><p class="meta">Try Sep 10 to 19, Sep 13 to 22, and Sep 17 to 25 to see where the market softens.</p></article>
+          <article class="price-card" style="padding:var(--space-5);"><span class="meta">Flights</span><strong>$1,600 – $2,400</strong><p class="meta" style="font-size:var(--text-sm);">2 adult roundtrips IAD → LHR. Toddler as lap infant or discounted seat.</p></article>
+          <article class="price-card" style="padding:var(--space-5);"><span class="meta">Stays · 9 nights</span><strong>$2,800 – $4,000</strong><p class="meta" style="font-size:var(--text-sm);">7 London + 2 Cotswolds. Apartment-hotels run higher but worth it for laundry + kitchenette.</p></article>
+          <article class="price-card" style="padding:var(--space-5);"><span class="meta">Food + tea + bars</span><strong>$1,200 – $1,900</strong><p class="meta" style="font-size:var(--text-sm);">Includes Sky Garden cocktails, Sketch, Gymkhana, plus daily cafes and pub dinners.</p></article>
+          <article class="price-card" style="padding:var(--space-5);"><span class="meta">Tickets + transport + sitter</span><strong>$700 – $1,200</strong><p class="meta" style="font-size:var(--text-sm);">Tower of London, Farm Park, Thames Clipper, trains, one evening of childcare.</p></article>
+        </div>
+        <div class="pricing-note">
+          <h4>Estimated total · mid-range comfort: <strong style="color:var(--color-primary);">$6,300 to $9,500</strong></h4>
+          <p class="meta" style="margin-top:6px;font-size:var(--text-sm);">Going leaner (B&Bs, fewer restaurants, no sitter): roughly $4,800. Going splashier (luxury hotel, more cabs, second sitter): $11,000+.</p>
         </div>
       </section>
 
-      <section id="pricing" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">Pricing sheet</div><h3>Total trip planning sheet</h3></div><p class="section-copy">This gives you a grounded range for a 9-day trip for 2 adults and 1 toddler, with a moderate-comfort approach instead of bare-bones spending.</p></div>
-        <div class="price-grid">
-          <article class="price-card"><span class="meta">Flights</span><strong>$1,600 to $2,400</strong><p class="meta">2 adult roundtrips IAD to LHR, toddler assumed lap infant or separate ticket based on airline rules.</p></article>
-          <article class="price-card"><span class="meta">Stays</span><strong>$2,600 to $3,900</strong><p class="meta">Mix of family-friendly London stay plus 2 countryside nights, roughly £220 to £450 per night depending on choice.</p></article>
-          <article class="price-card"><span class="meta">Food and cafes</span><strong>$900 to $1,500</strong><p class="meta">Includes market meals, cafe breakfasts, one or two nicer dinners, and flexible toddler food buys.</p></article>
-          <article class="price-card"><span class="meta">Activities and transport</span><strong>$600 to $1,100</strong><p class="meta">Covers paid attractions, local transit, and optional river cruise or day-trip rail costs.</p></article>
+      <section id="checklists" class="panel">
+        <div class="section-head">
+          <div class="eyebrow">Step 6 — don't forget</div>
+          <h3 style="font-size:var(--text-xl);">The three lists</h3>
+          <p class="section-copy">Tick items off as you go. Selected items appear on the print sheet.</p>
         </div>
-        <div class="notice" style="margin-top:var(--space-5)">
-          <h3 style="margin-bottom:10px;">Estimated total</h3>
-          <p class="section-copy"><strong>Comfort-leaning mid-range:</strong> about $5,700 to $8,900 total. A more polished version with stronger hotels, more cabs, and added ticketed attractions can move you toward $9,500 or beyond.</p>
-        
-          <article class="option-card selectable" data-category="extra" data-title="Greenwich and Thames Clipper day" data-pack="Boat tickets, toddler layers, playground stop">
-            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="Thames and Greenwich direction skyline" width="1500" height="1003" loading="lazy">
-            <div class="card-top"><div><h3>Greenwich by boat</h3><p class="meta">Frequently recommended on Reddit for families and first-time visitors.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Why people keep recommending it: boat ride, views, park, and a more relaxed day shape.</li><li>Good fit for you because it blends motion, architecture, and toddler-friendly space.</li></ul>
-            <div class="gallery two"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/d11290f602f3622eed7fe6666aa457ac93b0abb6.jpg" alt="River and Westminster skyline" width="1500" height="1003" loading="lazy"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/997c0f3fd7abab3630806f0bebed40b0a73b1e1d.jpg" alt="Open-air London park mood" width="1200" height="720" loading="lazy"></div>
-          </article>
-          <article class="option-card selectable" data-category="extra" data-title="London Transport Museum and Covent Garden" data-pack="Timed entry, snack break, spare clothes">
-            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/f9b4d1de92c3c06ff30f00909a9f99a427378a63.jpg" alt="Central London and Westminster visual" width="873" height="1430" loading="lazy">
-            <div class="card-top"><div><h3>Transport Museum and Covent Garden</h3><p class="meta">Repeatedly mentioned by parents for toddlers.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Good indoor backup if weather turns or the toddler needs a more interactive day.</li><li>Easy to combine with street performers and central London cafe time.</li></ul>
-            <div class="gallery two"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/67ff54d22ebe9fb16add0bd99e67f124f5aba929.jpg" alt="Cafe near Covent Garden style mood" width="2364" height="2364" loading="lazy"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/80ca5573de71af48807156beb66b70598a11e2d6.jpg" alt="London indoor food and rest stop atmosphere" width="784" height="560" loading="lazy"></div>
-          </article>
-          <article class="option-card selectable" data-category="extra" data-title="Kew Gardens or Kensington park-heavy day" data-pack="Picnic snacks, blanket, sunscreen or rain layer">
-            <img class="thumb" src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/87afab64963f0b4412d06a06f6b0c1310d2f9246.jpg" alt="London park and palace view" width="1250" height="833" loading="lazy">
-            <div class="card-top"><div><h3>Kew Gardens or park-heavy reset day</h3><p class="meta">A common suggestion from family travelers who want less pace and more breathing room.</p></div><label class="select-wrap">Select <input class="toggle selector" type="checkbox"></label></div>
-            <ul class="clean"><li>Good if Adithya needs a slower sensory day with room to roam.</li><li>Keeps the trip from turning into a long queue-to-queue march.</li></ul>
-            <div class="gallery two"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/87afab64963f0b4412d06a06f6b0c1310d2f9246.jpg" alt="Park view in London" width="1250" height="833" loading="lazy"><img src="https://pplx-res.cloudinary.com/image/upload/pplx_search_images/3195cf39333e5159e12b1fb5e51d4bd5011ecebe.jpg" alt="Playground for toddler in London park" width="1200" height="1200" loading="lazy"></div>
-          </article>
-</div>
-      </section>
-
-      <section id="checklists" class="panel" style="padding:var(--space-6)">
-        <div class="section-head"><div><div class="eyebrow">Checklists</div><h3>Things to do, carry, and not forget</h3></div><p class="section-copy">These checklists are interactive too. Tick things off here, and they will appear in your print sheet.</p></div>
         <div class="check-grid">
-          <article class="check-card">
-            <h3>Pre-trip admin</h3>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Apply for UK Standard Visitor visa for Indian passport holders"><label>Apply for UK Standard Visitor visa for the adults.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Book visa application centre appointments"><label>Book visa application centre appointments and biometrics.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Book direct or easiest flight option"><label>Choose flight timing that protects sleep as much as possible.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Reserve family-friendly stays"><label>Reserve stays with crib, lift, laundry, and cancellation flexibility.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Buy timed attraction tickets"><label>Buy timed tickets for the Tower of London and any high-demand activities.</label></div>
+          <article class="check-card" style="padding:var(--space-5);">
+            <h4>Before you fly</h4>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Apply for UK Standard Visitor visa (Indian passport)"><label>Apply for UK Standard Visitor visa — 8+ weeks before travel.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Book Sky Garden 3 weeks before"><label>Set Sky Garden booking reminder (exactly 3 weeks before).</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Book Tower of London first slot"><label>Book Tower of London 9am slot.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Book Dishoom + Gymkhana + Sketch"><label>Reserve Dishoom, Gymkhana, and Sketch.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Confirm babysitter for Day 3"><label>Arrange babysitter via hotel or Koru Kids.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Buy Paddington Cotswolds train tickets"><label>Buy Paddington ↔ Moreton-in-Marsh train tickets.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Choose family-friendly stays"><label>Book stays with crib, lift, kitchenette, flexible cancellation.</label></div>
           </article>
-          <article class="check-card">
-            <h3>Toddler carry list</h3>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack stroller and rain cover"><label>Light stroller and rain cover.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack baby carrier"><label>Baby carrier for stations, stairs, and countryside walks.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack snacks and spill-proof cup"><label>Snacks, spill-proof cup, bibs, spoon, wipes.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack meds and thermometer"><label>Medicines, thermometer, basic first-aid items.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack bedtime essentials"><label>Favorite sleep item, pajamas, and a small toy or books.</label></div>
+
+          <article class="check-card" style="padding:var(--space-5);">
+            <h4>Adithya's bag</h4>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Light stroller + rain cover"><label>Light stroller + rain cover.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Baby carrier for Tube stairs and country walks"><label>Baby carrier — essential for Tube stairs and Cotswolds.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Snacks, spill cup, bibs, wipes"><label>Snacks, spill-proof cup, bibs, wipes (lots).</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Meds, thermometer, first-aid basics"><label>Meds, thermometer, first-aid basics.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Sleep comfort item + 2 small toys"><label>Sleep comfort item + 2 small new toys for the flight.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Layered outfits and a warm coat"><label>Layered outfits + warm coat for evenings.</label></div>
           </article>
-          <article class="check-card">
-            <h3>Adult comfort list</h3>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack adapters and power bank"><label>UK plug adapters, power bank, and charging cables.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Pack layers and waterproofs"><label>Layers, waterproof jackets, and walking shoes.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Save maps and bookings offline"><label>Offline maps, hotel details, booking screenshots, and passport copies.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Keep airport day food ready"><label>Airport day snack plan for everyone.</label></div>
-            <div class="check-item"><input type="checkbox" class="master-check" data-title="Build buffer time"><label>Build in buffer time. With a toddler, rushing is usually the most expensive mistake.</label></div>
+
+          <article class="check-card" style="padding:var(--space-5);">
+            <h4>Your stuff</h4>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="UK plug adapters and power bank"><label>UK plug adapters + power bank.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Layers and a waterproof jacket"><label>Layers + waterproof jacket (it's London).</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Comfortable shoes broken in"><label>Walking shoes you've already broken in.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="One nicer outfit each for date night"><label>One nicer outfit each — date night and Sketch.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Bookings + passports + insurance offline"><label>Bookings, passports, insurance — all saved offline.</label></div>
+            <div class="check-item"><input type="checkbox" class="master-check" data-title="Some cash in GBP + contactless card ready"><label>Some GBP cash + contactless card set up (Apple Pay works everywhere).</label></div>
           </article>
         </div>
       </section>
 
-      <section class="notice">
-        <div class="eyebrow">Practical note</div>
-        <h3 style="margin-bottom:10px;">A few grounded cautions</h3>
-        <p class="section-copy">The legal and travel risk here is mostly administrative, not geopolitical. Visa timing matters. Flight changes matter. And with a toddler, under-buying convenience can backfire. Choose the moderate-comfort version of the trip, not the heroic bargain version.</p>
+      <section class="notice" style="padding:var(--space-5);">
+        <div class="eyebrow">A few honest cautions</div>
+        <h3 style="margin:8px 0 12px;">What can go sideways</h3>
+        <ul class="clean">
+          <li><strong>Visa timing.</strong> The UK visa for Indian passport holders can take 3-6 weeks. Apply early.</li>
+          <li><strong>Don't optimize for budget on the wrong things.</strong> A taxi when you're tired is cheaper than the meltdown that follows.</li>
+          <li><strong>Adithya will get sick at least once.</strong> Build a buffer evening or two. The Day 9 buffer is non-negotiable.</li>
+          <li><strong>Book the babysitter early.</strong> If date night falls through, the whole trip still works — but it's the moment that turns the trip from "lovely" into "we should travel together more."</li>
+        </ul>
       </section>
 
       <section class="summary is-collapsed" aria-live="polite" id="summaryBar">
@@ -590,8 +728,8 @@
           <div class="summary-list" id="selectedPreview">Your chosen days, stays, food stops, and extras will appear here.</div>
         </div>
         <div class="summary-actions">
-          <button class="summary-toggle" id="toggleSummary" aria-expanded="false">Expand</button>
-          <button class="btn btn-secondary" id="clearSelections" style="padding:0.7rem 0.95rem;">Clear selections</button>
+          <button class="summary-toggle" id="toggleSummary" aria-expanded="false" style="padding:0 14px;font-size:14px;">Expand</button>
+          <button class="btn btn-secondary" id="clearSelections" style="padding:0.7rem 0.95rem;">Clear</button>
           <button class="btn btn-primary" id="printNow" style="padding:0.7rem 0.95rem;">Print checklist</button>
         </div>
       </section>
@@ -605,7 +743,7 @@
       <div style="display:flex;justify-content:space-between;gap:12px;align-items:start;">
         <div>
           <div class="eyebrow">Print preview</div>
-          <h3 id="printTitle">Your selected London trip sheet</h3>
+          <h3 id="printTitle">Your London trip — clean print version</h3>
         </div>
         <button class="btn btn-secondary" id="closeDialog">Close</button>
       </div>
@@ -617,22 +755,32 @@
     </div>
   </dialog>
 
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox-inner">
+      <button class="lightbox-close" id="lightboxClose" aria-label="Close image popup">×</button>
+      <img id="lightboxImage" src="" alt="Expanded image">
+      <div class="meta" id="lightboxCaption" style="color:white;"></div>
+    </div>
+  </div>
+
   <script>
-    const themeToggle = document.querySelector('[data-theme-toggle]');
+    const themeToggles = document.querySelectorAll('[data-theme-toggle]');
     let theme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
     document.documentElement.setAttribute('data-theme', theme);
     const setThemeIcon = () => {
-      themeToggle.innerHTML = theme === 'dark'
-        ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
-        : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
-      themeToggle.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      themeToggles.forEach(t => {
+        t.innerHTML = theme === 'dark'
+          ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>'
+          : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        t.setAttribute('aria-label', `Switch to ${theme === 'dark' ? 'light' : 'dark'} mode`);
+      });
     };
     setThemeIcon();
-    themeToggle.addEventListener('click', () => {
+    themeToggles.forEach(t => t.addEventListener('click', () => {
       theme = theme === 'dark' ? 'light' : 'dark';
       document.documentElement.setAttribute('data-theme', theme);
       setThemeIcon();
-    });
+    }));
 
     const selectors = [...document.querySelectorAll('.selector')];
     const masterChecks = [...document.querySelectorAll('.master-check')];
@@ -678,35 +826,15 @@
       const { cards, checks } = getSelections();
       const grouped = groupByCategory(cards);
       const carrying = [...new Set(cards.map(c => c.pack).filter(Boolean).join(', ').split(',').map(s => s.trim()).filter(Boolean))];
+      const labels = { itinerary: 'Days', stay: 'Stays', food: 'Food & nights', extra: 'Swap-ins' };
       const html = `
-        <div class="print-block print-friendly">
-          <h3>London family trip print sheet</h3>
-          <p class="meta">Reader-friendly version of your selected plan.</p>
-        </div>
+        <div class="print-block"><h3>London family trip · print sheet</h3><p class="meta">Reader-friendly version of your selected plan.</p></div>
         ${Object.keys(grouped).length ? Object.entries(grouped).map(([key, items]) => `
-          <div class="print-block print-friendly">
-            <h3>${key.charAt(0).toUpperCase() + key.slice(1)}</h3>
-            <ul>${items.map(item => `<li>${item.title}</li>`).join('')}</ul>
-          </div>
-        `).join('') : '<div class="print-block print-friendly"><p>No itinerary selections yet.</p></div>'}
-        <div class="print-block print-friendly">
-          <h3>Things to carry and remember</h3>
-          <ul>${carrying.length ? carrying.map(item => `<li>${item}</li>`).join('') : '<li>No carry suggestions gathered yet.</li>'}</ul>
-        </div>
-        <div class="print-block print-friendly">
-          <h3>Checklist progress</h3>
-          <ul>${checks.length ? checks.map(item => `<li>${item}</li>`).join('') : '<li>No checklist items marked yet.</li>'}</ul>
-        </div>
-        <div class="print-block print-friendly">
-          <h3>Budget guide</h3>
-          <ul>
-            <li>Flights: $1,600 to $2,400</li>
-            <li>Stays: $2,600 to $3,900</li>
-            <li>Food and cafes: $900 to $1,500</li>
-            <li>Activities and transport: $600 to $1,100</li>
-            <li>Estimated total: $5,700 to $8,900</li>
-          </ul>
-        </div>
+          <div class="print-block"><h3>${labels[key] || key}</h3><ul>${items.map(item => `<li>${item.title}</li>`).join('')}</ul></div>
+        `).join('') : '<div class="print-block"><p>No selections yet.</p></div>'}
+        <div class="print-block"><h3>Carry list</h3><ul>${carrying.length ? carrying.map(item => `<li>${item}</li>`).join('') : '<li>No carry items yet.</li>'}</ul></div>
+        <div class="print-block"><h3>Checklist progress</h3><ul>${checks.length ? checks.map(item => `<li>${item}</li>`).join('') : '<li>Nothing checked yet.</li>'}</ul></div>
+        <div class="print-block"><h3>Budget guide</h3><ul><li>Flights: $1,600 – $2,400</li><li>Stays (9 nights): $2,800 – $4,000</li><li>Food + tea + bars: $1,200 – $1,900</li><li>Tickets + transport + sitter: $700 – $1,200</li><li><strong>Total mid-range: $6,300 – $9,500</strong></li></ul></div>
       `;
       previewContent.innerHTML = html;
       printSheet.innerHTML = html;
@@ -717,7 +845,7 @@
     renderSelectionSummary();
 
     document.getElementById('clearSelections').addEventListener('click', () => {
-      selectors.forEach((input, idx) => input.checked = idx < 8 ? input.checked = false : false);
+      selectors.forEach(input => input.checked = false);
       masterChecks.forEach(input => input.checked = false);
       renderSelectionSummary();
     });
@@ -742,7 +870,6 @@
         document.getElementById('copySummary').textContent = 'Copy failed';
       }
     });
-
 
     const sidebar = document.querySelector('.sidebar');
     const toggleNav = document.getElementById('toggleNav');
@@ -788,14 +915,5 @@
     }, { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 });
     sections.forEach(section => observer.observe(section));
   </script>
-
-  <div class="lightbox" id="lightbox" aria-hidden="true">
-    <div class="lightbox-inner">
-      <button class="lightbox-close" id="lightboxClose" aria-label="Close image popup">×</button>
-      <img id="lightboxImage" src="" alt="Expanded gallery image">
-      <div class="meta" id="lightboxCaption"></div>
-    </div>
-  </div>
-
 </body>
 </html>
